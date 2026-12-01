@@ -177,7 +177,7 @@ void bfsComponents(Graph g, int src, int *component_of, int comp_no) {
       </section>
       <section id="warshall" class="snippet-entry">
         <h3>Warshall’s algorithm</h3>
-        <p>Start with <code>reachable</code> as a copy of the adjacency matrix.</p>
+        <p>Order matters: must be <code>middle</code> loop, <code>source</code> loop, then <code>destination</code> loop. Start with <code>reachable</code> as a copy of the adjacency matrix.</p>
         <pre><code class="language-c">${escapeHtml(`for (int middle = 0; middle < g->nV; middle++) {
     for (int source = 0; source < g->nV; source++) {
         for (int destination = 0; destination < g->nV; destination++) {
