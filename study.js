@@ -271,13 +271,14 @@ function renderReference(group) {
       <tbody role="rowgroup">${rows.map(([title, purpose, method, cost, href, , sortSummary, sortedSide]) => `<tr role="row">
         <th class="ref-title" scope="row" role="rowheader"><a href="#${href}">${escapeHtml(title)}</a></th>
         <td role="cell"><strong class="ref-purpose">${inlineCodeMarkup(purpose)}</strong>
+          ${sortedSide ? `<div><strong>Sorted part:</strong> ${escapeHtml(sortedSide)}</div>` : ""}
           ${typeof method === "string" ? inlineCodeMarkup(method) : method.map(([label, text]) =>
             `<strong>${escapeHtml(label)}</strong> ${inlineCodeMarkup(text)}`).join(" ")}
         </td>
         <td class="ref-cost" role="cell">${sortSummary ? `
           <div><strong>Best:</strong> ${inlineCodeMarkup(sortSummary[0])}</div>
           <div><strong>Worst:</strong> ${inlineCodeMarkup(sortSummary[1])}</div>
-          ${sortPropertiesMarkup(sortSummary[2], sortedSide)}` : referenceCostMarkup(cost)}
+          ${sortPropertiesMarkup(sortSummary[2])}` : referenceCostMarkup(cost)}
         </td>
       </tr>`).join("")}</tbody></table></div></section>`).join("")}
   </section>`;
