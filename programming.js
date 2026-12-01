@@ -175,6 +175,19 @@ void bfsComponents(Graph g, int src, int *component_of, int comp_no) {
     QueueFree(q);
 }`)}</code></pre>
       </section>
+      <section id="warshall" class="snippet-entry">
+        <h3>Warshall’s algorithm</h3>
+        <p>Start with <code>reachable</code> as a copy of the adjacency matrix.</p>
+        <pre><code class="language-c">${escapeHtml(`for (int middle = 0; middle < g->nV; middle++) {
+    for (int source = 0; source < g->nV; source++) {
+        for (int destination = 0; destination < g->nV; destination++) {
+            if (reachable[source][middle] == true && reachable[middle][destination] == true) {
+                reachable[source][destination] = true;
+            }
+        }
+    }
+}`)}</code></pre>
+      </section>
       <section id="updating-a-reachability-matrix-when-a-new-edge-is-added" class="snippet-entry">
         <h3>Updating a reachability matrix when a new edge is added</h3>
         <p>Undirected graph. Assumes <code>1</code>s on the diagonal.</p>
