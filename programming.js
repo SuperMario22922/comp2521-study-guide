@@ -96,18 +96,9 @@ return t;`)}</code></pre>
       </section>
       <section id="bst-find" class="snippet-entry">
         <h3>Find a value in a BST</h3>
-        <pre><code class="language-c">${escapeHtml(`bool bstFind(struct node *t, int value);
-void bstFindHelper(struct node *t, int value, bool *found);
+        <pre><code class="language-c">${escapeHtml(`void bstFind(struct node *t, int value, bool *found);
 
-bool bstFind(struct node *t, int value) {
-    bool found = false;
-
-    bstFindHelper(t, value, &found);
-
-    return found;
-}
-
-void bstFindHelper(struct node *t, int value, bool *found) {
+void bstFind(struct node *t, int value, bool *found) {
     if (t == NULL) {
         return;
     }
@@ -116,11 +107,12 @@ void bstFindHelper(struct node *t, int value, bool *found) {
         *found = true;
     }
 
-    bstFindHelper(t->left, value, found);
-    bstFindHelper(t->right, value, found);
+    bstFind(t->left, value, found);
+    bstFind(t->right, value, found);
 }`)}</code></pre>
         <p>How to use from <code>main</code> function</p>
-        <pre><code class="language-c">bool found = bstFind(t, 42);</code></pre>
+        <pre><code class="language-c">bool found1 = false;
+bstFind(t, 42, &amp;found1);</code></pre>
       </section>
       <section id="count-tree-nodes" class="snippet-entry">
         <h3>Count tree nodes</h3>
