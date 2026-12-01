@@ -309,7 +309,7 @@ int minDiff(struct node *tree, int level) {
 }
 `);
 
-cExample("tree-traversal", "Inorder and level-order traversal", "Inorder visits left, root, right. Level order uses a queue to visit the root, then its children, then their children.", "Insert 7, 4, 12, 3, 11. Inorder visits 3 4 7 11 12. Level order visits 7 4 12 3 11.", "Uses Lab 04 bst.h and Queue.h. This queue holds node pointers. In Lab 07 it holds integer vertex IDs.", `
+cExample("tree-traversal", "In-order and level-order traversal", "In-order visits left, root, right. Level order uses a queue to visit the root, then its children, then their children.", "Insert 7, 4, 12, 3, 11. In-order visits 3 4 7 11 12. Level order visits 7 4 12 3 11.", "Uses Lab 04 bst.h and Queue.h. This queue holds node pointers. In Lab 07 it holds integer vertex IDs.", `
 void bstInOrder(struct node *tree) {
     if (tree == NULL) {
         return;
@@ -1013,7 +1013,7 @@ struct node *rotateLeft(struct node *root) {
 }
 `);
 
-cExample("tree-stack", "Iterative preorder with a stack", "Pop a node and visit it. Push the right child first so the left child is the next one popped.", "For root 7, left child 4 with left child 3, and right child 12, print 7 4 3 12.", "Uses Lab 04 bst.h and Stack.h. Stack items hold node pointers. Keep the starter's printing format if it specifies one.", `
+cExample("tree-stack", "Iterative pre-order with a stack", "Pop a node and visit it. Push the right child first so the left child is the next one popped.", "For root 7, left child 4 with left child 3, and right child 12, print 7 4 3 12.", "Uses Lab 04 bst.h and Stack.h. Stack items hold node pointers. Keep the starter's printing format if it specifies one.", `
 void bstIterativePreOrder(struct node *tree) {
     if (tree == NULL) {
         return;

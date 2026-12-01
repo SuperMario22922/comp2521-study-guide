@@ -404,7 +404,7 @@ const CODING_DRILLS = [
   },
   {
     "id": "28-tree-preorder",
-    "title": "Collect the keys in preorder",
+    "title": "Collect the keys in pre-order",
     "group": "Trees and BSTs",
     "prompt": "Write root, left subtree, then right subtree to the supplied array. Return the number of keys written. You can use recursion or the supplied stack of node pointers.",
     "lesson": "p-trees/traverse-the-tree",

@@ -1,4 +1,4 @@
-# Collect the keys in preorder
+# Collect the keys in pre-order
 
 Write root, left subtree, then right subtree to the supplied array. Return the number of keys written. You can use recursion or the supplied stack of node pointers.
 

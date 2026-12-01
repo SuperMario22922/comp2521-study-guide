@@ -314,7 +314,7 @@ struct list {
       traces: "mindiff", examples: ["equal-tree", "tree-min-diff"],
     }),
     programSection("Traverse the tree", `
-      <p>For preorder, do the work before the child calls. For inorder, do it between them. For postorder, do it after both. For level order, queue each child when you visit its parent.</p>`, {
+      <p>For pre-order, do the work before the child calls. For in-order, do it between them. For post-order, do it after both. For level order, queue each child when you visit its parent.</p>`, {
       traces: "traversals", examples: ["tree-traversal", "tree-stack"],
     }),
     programSection("Search, insert, and delete", `

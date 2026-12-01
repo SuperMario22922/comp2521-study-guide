@@ -187,9 +187,9 @@ const treeNodes = [["8", 240, 31], ["3", 130, 91], ["11", 350, 91], ["1", 70, 15
 const treeEdges = [["8", "3"], ["8", "11"], ["3", "1"], ["3", "6"], ["11", "13"]];
 
 trace("traversals", "Four ways to visit the same tree", "Which way visits the keys from smallest to largest? When does it visit the root?", "Run each traversal on the same binary search tree. The order row shows the keys as that traversal would visit them.", [
-  s("Preorder", "Visit each node before either child.", [r("Order", [8, 3, 1, 6, 11, 13], [0])], diagram(treeNodes, treeEdges, {active: ["8"]})),
-  s("Inorder", "Visit left, then root, then right. The keys come out sorted in a BST.", [r("Order", [1, 3, 6, 8, 11, 13], [], [0, 1, 2, 3, 4, 5])], diagram(treeNodes, treeEdges, {active: ["8"]})),
-  s("Postorder", "Visit both children before the root.", [r("Order", [1, 6, 3, 13, 11, 8], [5])], diagram(treeNodes, treeEdges, {active: ["8"]})),
+  s("Pre-order", "Visit each node before either child.", [r("Order", [8, 3, 1, 6, 11, 13], [0])], diagram(treeNodes, treeEdges, {active: ["8"]})),
+  s("In-order", "Visit left, then root, then right. The keys come out sorted in a BST.", [r("Order", [1, 3, 6, 8, 11, 13], [], [0, 1, 2, 3, 4, 5])], diagram(treeNodes, treeEdges, {active: ["8"]})),
+  s("Post-order", "Visit both children before the root.", [r("Order", [1, 6, 3, 13, 11, 8], [5])], diagram(treeNodes, treeEdges, {active: ["8"]})),
   s("Level order", "Use a queue to visit all nodes at one depth before going deeper.", [r("Order", [8, 3, 11, 1, 6, 13], [1, 2])], diagram(treeNodes, treeEdges, {active: ["3", "11"]})),
 ], [r("Order", [])], diagram(treeNodes, treeEdges));
 trace("bst", "Find a key in a BST", "Starting at 8, which nodes do you check to find 6?", "At each node, go left if the key you want is smaller, or right if it is larger.", [

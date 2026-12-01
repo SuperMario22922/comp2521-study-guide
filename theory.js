@@ -124,7 +124,7 @@ const THEORY = [
     section("Tree words and traversals", `
       <p>The root is the top node. A leaf has no children. <strong>Depth</strong> counts edges from the root to a node. <strong>Height</strong> is the longest edge count from a node down to a leaf. In the edge-count convention, a leaf has height 0 and an empty tree has height −1.</p>
       <p>A binary tree has up to two children per node. In a <strong>BST</strong> with distinct keys, <em>every</em> key on the left is smaller and every key on the right is larger, at every node.</p>
-      <ul><li>Preorder visits the root, then left, then right.</li><li>Inorder visits left, then the root, then right. In a BST this gives sorted keys.</li><li>Postorder visits left, then right, then the root. Use it when a parent needs results from its children first.</li><li>Level order visits each row in turn using a queue.</li></ul>
+      <ul><li>Pre-order visits the root, then left, then right.</li><li>In-order visits left, then the root, then right. In a BST this gives sorted keys.</li><li>Post-order visits left, then right, then the root. Use it when a parent needs results from its children first.</li><li>Level order visits each row in turn using a queue.</li></ul>
       <p>Visiting the whole tree takes <code>O(n)</code> time for <code>n</code> nodes. Recursive depth-first traversal uses <code>O(n)</code> stack space in the worst case because the tree can be a chain. On a height-balanced tree, it uses <code>O(log n)</code> stack space. Level order can hold an entire wide level.</p>`, "traversals"),
     section("Height-balanced trees", `
       <p>A tree is <strong>height-balanced</strong> if, at <strong>every node</strong>, the left and right subtree heights differ by at most 1.</p>

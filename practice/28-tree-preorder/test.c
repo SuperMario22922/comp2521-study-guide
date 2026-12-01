@@ -19,7 +19,7 @@ int main(int argc, char *argv[]) {
         freeTestTree(tree);
         break;
     }
-    case 2: { // Preorder differs from insertion order
+    case 2: { // Pre-order differs from insertion order
         struct node *tree = buildTestTree((int[]){6, 8, 2, 7, 1, 4}, 6);
         int out[10] = {0};
         int size = collectPreOrder(tree, out);
