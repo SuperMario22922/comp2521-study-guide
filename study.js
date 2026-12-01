@@ -75,45 +75,6 @@ function link(href, title, extra = "") {
   return `<a class="button ${extra}" href="#${href}">${escapeHtml(title)}</a>`;
 }
 
-function renderStart() {
-  main.innerHTML = `
-    <div class="home-grid">
-      <div class="home-intro">
-        <p class="eyebrow">Data Structures and Algorithms</p>
-        <h1>Comprehensive Study Guide</h1>
-        <p class="lede">See one example work from start to finish. Then try a small question yourself. Start with the basics, even if you’ve seen them before.</p>
-        <div class="actions">
-          ${link("t-sorts", "Learn the sorts", "primary-button")}
-          ${link("p-pointers", "Learn C lists")}
-          ${link("reference", "Find a rule quickly")}
-        </div>
-      </div>
-      <div data-trace="list-build"></div>
-    </div>
-    <div class="home-bottom">
-      <section class="route-strip" aria-labelledby="pick-topic">
-        <h2 id="pick-topic">Pick what you need today</h2>
-        <ul class="route-links">
-          <li><a href="#t-basics">Recursion and Big O <small>Count the work</small></a></li>
-          <li><a href="#p-start">Working with starter files <small>Where to write and test</small></a></li>
-          <li><a href="#p-trees">Recursive tree functions <small>Return counts from children</small></a></li>
-          <li><a href="#t-mst">Prim and Kruskal <small>See them on the same graph</small></a></li>
-          <li><a href="#practice">Practice questions <small>Reveal answers when ready</small></a></li>
-        </ul>
-      </section>
-      <section class="score-note" aria-labelledby="exam-marks">
-        <h2 id="exam-marks">Final exam marks</h2>
-        <div class="score-row">
-          <div><strong>12.5 / 50</strong><span>Minimum theory</span></div>
-          <div><strong>12.5 / 50</strong><span>Minimum programming</span></div>
-          <div><strong>40 / 100</strong><span>Minimum overall</span></div>
-        </div>
-        <p>If you score 22 in theory, aim for at least 18 in programming to reach 40 overall. The older papers split marks differently.</p>
-        <a href="https://webcms3.cse.unsw.edu.au/COMP2521/26T3/resources/125703" target="_blank" rel="noopener">Official exam information</a>
-      </section>
-    </div>`;
-}
-
 function renderLesson(group, lesson, entries) {
   const groupName = group === "theory" ? "Theory" : "Programming";
   const isSnippetsPage = lesson.id === "p-snippets";
@@ -615,7 +576,6 @@ function navigate() {
     else if (active === "reference") renderReference(tab);
     else if (active === "practice") renderPractice(tab);
     else if (active === "sources") renderSources();
-    else renderStart();
     linkOtherPages();
     activateTraces();
     if (lesson) activateQuizzes(lesson);

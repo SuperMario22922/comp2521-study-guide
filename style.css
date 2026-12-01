@@ -77,8 +77,8 @@ main { min-height: calc(100vh - 158px); max-width: 1360px; padding: 2.8rem clamp
 .skip:focus { transform: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .footer { border-top: 1px solid var(--line); max-width: 1360px; margin: auto; padding: 1.2rem clamp(1rem, 4vw, 3.6rem); display: flex; justify-content: space-between; gap: .65rem; flex-wrap: wrap; font-size: .86rem; color: var(--muted); }
-.home-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(1.5rem, 5vw, 4.3rem); align-items: start; padding: 1rem 0 2.45rem; }
-.home-intro { padding-top: .62rem; }
+.home-intro { padding: 1.62rem 0 2.45rem; }
+.last-updated { margin: .68rem 0 1.15rem; color: var(--muted); font-size: .9rem; }
 .eyebrow { margin-bottom: .6rem; color: var(--blue); font-size: .8rem; font-weight: 770; letter-spacing: .085em; text-transform: uppercase; }
 .lede { color: var(--muted); font-size: clamp(1.05rem, 1.7vw, 1.22rem); max-width: 57ch; margin: .9rem 0 1.4rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .62rem; }
@@ -319,10 +319,8 @@ caption { padding: .4rem 0; text-align: left; color: var(--muted); font-size: .8
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
-  :where(.stacked-layout) .home-grid, :where(.stacked-layout) .home-bottom, :where(.stacked-layout) .course-layout { grid-template-columns: 1fr; gap: 1.12rem; }
-  :where(.stacked-layout) .home-grid { padding-top: .18rem; padding-bottom: 1.55rem; }
-  :where(.stacked-layout) .home-intro { padding-top: 0; }
-  :where(.stacked-layout) .home-grid .trace { margin: .4rem 0; }
+  :where(.stacked-layout) .home-bottom, :where(.stacked-layout) .course-layout { grid-template-columns: 1fr; gap: 1.12rem; }
+  :where(.stacked-layout) .home-intro { padding: .18rem 0 1.55rem; }
   :where(.stacked-layout) .sidebar { display: none; }
   :where(.stacked-layout) .lesson > :is(.code-example, .drill-details):first-child { margin-top: 0; margin-bottom: 1.25rem; }
   :where(.stacked-layout) .mobile-topics { display: flex; flex-wrap: wrap; gap: .45rem .6rem; align-items: center; font-size: .88rem; }
