@@ -337,7 +337,6 @@ caption { padding: .4rem 0; text-align: left; color: var(--muted); font-size: .8
   :where(.reference-cards) .reference-group tbody tr { display: grid; padding: .65rem .75rem; border-bottom: 1px solid var(--line); }
   :where(.reference-cards) .reference-group tbody tr[hidden] { display: none; }
   :where(.reference-cards) .reference-group tbody :is(th, td) { min-width: 0; padding: .15rem 0; border: 0; overflow-wrap: anywhere; }
-  :where(.reference-cards) .reference-group .ref-cost { color: var(--muted); }
 
   :where(.compact-navigation) .primary { justify-content: space-between; gap: .42rem; }
   :where(.compact-navigation) .primary a { font-size: .78rem; }
