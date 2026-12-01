@@ -118,7 +118,7 @@ void bstFindHelper(struct node *t, int value, bool *found) {
     bstFindHelper(t->left, value, found);
     bstFindHelper(t->right, value, found);
 }`)}</code></pre>
-        <p>Call from <code>main</code>.</p>
+        <p>How to use from <code>main</code> function</p>
         <pre><code class="language-c">bool found = bstFind(t, 42);</code></pre>
       </section>
       <section id="count-tree-nodes" class="snippet-entry">
