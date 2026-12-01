@@ -565,12 +565,17 @@ function pageForRoute(route) {
   return Object.hasOwn(pageFiles, page) ? page : null;
 }
 
+function pageUrl(page, route) {
+  const file = pageFiles[page];
+  return route === page ? file : file + "?view=" + encodeURIComponent(route);
+}
+
 function linkOtherPages() {
   for (const anchor of main.querySelectorAll('a[href^="#"]')) {
-    const hash = anchor.getAttribute("href");
-    const page = pageForRoute(hash.slice(1));
+    const route = anchor.getAttribute("href").slice(1);
+    const page = pageForRoute(route);
     if (page && page !== documentPage) {
-      anchor.setAttribute("href", pageFiles[page] + hash);
+      anchor.setAttribute("href", pageUrl(page, route));
       anchor.dataset.studyRoute = "";
     }
   }
@@ -581,14 +586,16 @@ function navigate() {
   if (currentHash === renderedHash) return;
   renderedHash = currentHash;
   clearExercisePreview();
-  const hash = !currentHash || currentHash === "#main" ? documentPage : currentHash.slice(1);
-  const active = pageForRoute(hash) || documentPage;
+  const route = !currentHash || currentHash === "#main"
+    ? new URLSearchParams(location.search).get("view") || documentPage
+    : currentHash.slice(1);
+  const active = pageForRoute(route) || documentPage;
   if (active !== documentPage) {
     // Bookmarks from the single-page guide still open their original section.
-    location.replace(pageFiles[active] + "#" + hash);
+    location.replace(pageUrl(active, route));
     return;
   }
-  let [page, subsection, category] = hash.split("/");
+  let [page, subsection, category] = route.split("/");
   if (page === "p-drills" && subsection?.startsWith("drill-")) {
     const drill = CODING_DRILLS.find(drill => "drill-" + drill.id === subsection);
     if (drill) {
