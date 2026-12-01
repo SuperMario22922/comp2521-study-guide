@@ -96,23 +96,27 @@ return t;`)}</code></pre>
       </section>
       <section id="bst-find" class="snippet-entry">
         <h3>Find a value in a BST</h3>
-        <pre><code class="language-c">${escapeHtml(`bool bstFind(struct node *t, int value) {
+        <pre><code class="language-c">${escapeHtml(`void bstFindHelper(struct node *t, int value, bool *found);
+
+bool bstFind(struct node *t, int value) {
+    bool found = false;
+
+    bstFindHelper(t, value, &found);
+
+    return found;
+}
+
+void bstFindHelper(struct node *t, int value, bool *found) {
     if (t == NULL) {
-        return false;
+        return;
     }
 
     if (t->value == value) {
-        return true;
+        *found = true;
     }
 
-    bool left = bstFind(t->left, value);
-    bool right = bstFind(t->right, value);
-
-    if (left == true || right == true) {
-        return true;
-    } else {
-        return false;
-    }
+    bstFindHelper(t->left, value, found);
+    bstFindHelper(t->right, value, found);
 }`)}</code></pre>
       </section>
       <section id="count-tree-nodes" class="snippet-entry">
