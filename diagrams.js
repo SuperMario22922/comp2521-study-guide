@@ -112,13 +112,13 @@ function insertionSteps() {
 trace("selection", "Selection sort", "Which value goes into the first slot after one pass?", "One pass means looking through the unsorted items once. Find the smallest and swap it into the first slot of that part.", selectionSteps(), [r("Array", sortingStart)]);
 trace("bubble", "Bubble-up sort", "Where does 4 end up after the first pass?", "Compare neighbours from left to right and swap them when the bigger value is on the left. One pass means going across the unsorted part once.", bubbleSteps(), [r("Array", sortingStart)]);
 trace("insertion", "Insertion sort", "Where does 2 go after you insert it into the sorted part?", "Treat the first item, 4, as already sorted on its own. Pick up 2, shift any larger item right, and put 2 into the gap.", insertionSteps(), [r("Array", sortingStart, [], [0]), r("Held value", "—")]);
-trace("merge-top-down", "Top-down merge sort", "What does the left half become by the time you start sorting the right half?", "Start with one group. Split it into two and work on the left half first. With an odd number of items, the course version puts the middle item in the left half. A group of one is already sorted.", [
-  s("Split the whole array", "The middle item, 1, stays at the end of the left half. Put the right half aside while you sort the left.", [r("Groups", ["[4, 2, 1]", "[3, 7]"], [0])]),
-  s("Split the left half", "The left half splits into [4, 2] and [1]. Work on [4, 2] first.", [r("Groups", ["[4, 2]", "[1]", "[3, 7]"], [0])]),
+trace("merge-top-down", "Top-down merge sort", "Once every group has one item, which two groups do you merge first?", "Draw all the splits first. Then work back up by merging the groups in the left half, then the right half, then the two sorted halves.", [
+  s("Split the whole array", "With five items, the middle item, 1, stays at the end of the left half.", [r("Groups", ["[4, 2, 1]", "[3, 7]"], [0, 1])]),
+  s("Split the left half", "Split [4, 2, 1] into [4, 2] and [1].", [r("Groups", ["[4, 2]", "[1]", "[3, 7]"], [0, 1])]),
   s("Split [4, 2]", "Each of these one-item groups is already sorted.", [r("Groups", ["[4]", "[2]", "[1]", "[3, 7]"], [0, 1])]),
-  s("Merge [4] and [2]", "Take 2 first because it is smaller. Then take the remaining 4.", [r("Groups", ["[2, 4]", "[1]", "[3, 7]"], [0])]),
-  s("Finish the first half", "Merge [2, 4] with [1] by taking 1, then 2, then 4. The entire left half is sorted. The right half is still waiting.", [r("Groups", ["[1, 2, 4]", "[3, 7]"], [], [0])]),
-  s("Split the right half", "Now work on [3, 7]. It splits into two groups of one, so both are ready to merge.", [r("Groups", ["[1, 2, 4]", "[3]", "[7]"], [1, 2], [0])]),
+  s("Split the right half", "Split [3, 7] into [3] and [7]. Now all five groups have one item each.", [r("Groups", ["[4]", "[2]", "[1]", "[3]", "[7]"], [3, 4])]),
+  s("Merge [4] and [2]", "Start merging on the left. Take 2 first because it is smaller, then take the remaining 4.", [r("Groups", ["[2, 4]", "[1]", "[3]", "[7]"], [0])]),
+  s("Finish the left half", "Merge [2, 4] with [1] by taking 1, then 2, then 4. The entire left half is sorted.", [r("Groups", ["[1, 2, 4]", "[3]", "[7]"], [], [0])]),
   s("Finish the right half", "Take 3, then 7. Both halves are now sorted.", [r("Groups", ["[1, 2, 4]", "[3, 7]"], [], [0, 1])]),
   s("Merge the two halves", "Take 1 and 2 from the left, 3 from the right, 4 from the left, then the remaining 7. The whole array is sorted.", [r("Groups", ["[1, 2, 3, 4, 7]"], [], [0])]),
 ], [r("Groups", ["[4, 2, 1, 3, 7]"])]);

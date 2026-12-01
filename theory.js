@@ -92,7 +92,7 @@ const THEORY = [
     section("Merge sort, both ways", `
       <p><strong>Merge</strong> two sorted parts by comparing their first unconsumed items. Take the smaller, advance only that part, and copy any leftovers. Take from the left on a tie to keep it stable.</p>
       <p><strong>Top-down</strong> starts with the whole array. It splits it and finishes sorting the left half first, then the right half, then merges the two. <strong>Bottom-up</strong> starts with one item per group. It merges neighbouring groups across the whole array, starting with size 1, then 2, then 4, and so on. A short final group is fine.</p>
-      <p>Both examples start with <code>[4, 2, 1, 3, 7]</code>. Watch when each one first touches the right side of the array.</p>
+      <p>Both examples start with <code>[4, 2, 1, 3, 7]</code>. The top-down walkthrough draws all the splits upfront so you can see which groups belong together. Follow the merge order to see which groups the recursive code finishes first.</p>
       <p>Each level or pass processes <code>O(n)</code> items. There are <code>O(log n)</code> levels or passes. Array merge uses <code>O(n)</code> extra storage. Linked-list merge can reconnect nodes when the contract permits changing the input.</p>`, ["merge-top-down", "merge"]),
     section("Quick sort and the pivot", `
       <p>Pick a pivot. <strong>Partition</strong> the range so keys smaller than the pivot are on its left and larger keys are on its right. Equal keys depend on the given code. Then sort the two sides, excluding the pivot in the course version.</p>
