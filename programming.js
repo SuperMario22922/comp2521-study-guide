@@ -96,9 +96,7 @@ return t;`)}</code></pre>
       </section>
       <section id="bst-find" class="snippet-entry">
         <h3>Find a value in a BST</h3>
-        <pre><code class="language-c">${escapeHtml(`void bstFind(struct node *t, int value, bool *found);
-
-void bstFind(struct node *t, int value, bool *found) {
+        <pre><code class="language-c">${escapeHtml(`void bstFind(struct node *t, int value, bool *found) {
     if (t == NULL) {
         return;
     }
