@@ -175,8 +175,20 @@ void bfsComponents(Graph g, int src, int *component_of, int comp_no) {
     QueueFree(q);
 }`)}</code></pre>
       </section>
+      <section id="warshall-copy-matrix" class="snippet-entry">
+        <h3>Warshall’s algorithm: make a copy of the adjacency matrix</h3>
+        <pre><code class="language-c">${escapeHtml(`bool **reachable = malloc(g->nV * sizeof(bool *));
+
+for (int source = 0; source < g->nV; source++) {
+    reachable[source] = malloc(g->nV * sizeof(bool));
+
+    for (int destination = 0; destination < g->nV; destination++) {
+        reachable[source][destination] = g->edges[source][destination];
+    }
+}`)}</code></pre>
+      </section>
       <section id="warshall" class="snippet-entry">
-        <h3>Warshall’s algorithm</h3>
+        <h3>Warshall’s algorithm: main loops</h3>
         <p>Order matters: must be <code>middle</code> loop, <code>source</code> loop, then <code>destination</code> loop. Start with <code>reachable</code> as a copy of the adjacency matrix.</p>
         <pre><code class="language-c">${escapeHtml(`for (int middle = 0; middle < g->nV; middle++) {
     for (int source = 0; source < g->nV; source++) {
@@ -187,6 +199,14 @@ void bfsComponents(Graph g, int src, int *component_of, int comp_no) {
         }
     }
 }`)}</code></pre>
+      </section>
+      <section id="warshall-free-matrix" class="snippet-entry">
+        <h3>Warshall’s algorithm: freeing matrix</h3>
+        <pre><code class="language-c">${escapeHtml(`for (int source = 0; source < g->nV; source++) {
+    free(reachable[source]);
+}
+
+free(reachable);`)}</code></pre>
       </section>
       <section id="updating-a-reachability-matrix-when-a-new-edge-is-added" class="snippet-entry">
         <h3>Updating a reachability matrix when a new edge is added</h3>
