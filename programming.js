@@ -108,8 +108,7 @@ return t;`)}</code></pre>
     bstFind(t->left, value, found);
     bstFind(t->right, value, found);
 }`)}</code></pre>
-        <p>How to use from <code>main</code> function</p>
-        <p>Ensure the variable being passed in is initialised to <code>false</code></p>
+        <p>How to use from <code>main</code> function (Ensure the variable being passed in is initialised to <code>false</code>)</p>
         <pre><code class="language-c">bool found1 = false;
 bstFind(t, 42, &amp;found1);</code></pre>
       </section>
