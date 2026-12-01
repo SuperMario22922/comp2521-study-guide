@@ -1,0 +1,32 @@
+{
+  "id": "28-tree-preorder",
+  "title": "Collect the keys in preorder",
+  "group": "Trees and BSTs",
+  "prompt": "Write root, left subtree, then right subtree to the supplied array. Return the number of keys written. You can use recursion or the supplied stack of node pointers.",
+  "lesson": "p-trees/traverse-the-tree",
+  "examples": [
+    "tree-stack"
+  ],
+  "cases": [
+    {
+      "label": "The right subtree waits",
+      "input": "Insertion order [7, 4, 12, 3, 11, 2]",
+      "expected": "[7, 4, 3, 2, 12, 11]"
+    },
+    {
+      "label": "Preorder differs from insertion order",
+      "input": "Insertion order [6, 8, 2, 7, 1, 4]",
+      "expected": "[6, 2, 1, 4, 8, 7]"
+    },
+    {
+      "label": "One node",
+      "input": "Insertion order [8]",
+      "expected": "[8]"
+    },
+    {
+      "label": "Empty",
+      "input": "Insertion order []",
+      "expected": "[]"
+    }
+  ]
+}

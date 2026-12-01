@@ -1,0 +1,37 @@
+{
+  "id": "18-dfs-path",
+  "title": "Find a path with recursive DFS",
+  "group": "Graph programming",
+  "prompt": "Return true if following outgoing arrows lets you go from start to target. A vertex can reach itself in zero edges. Handle cycles without revisiting the same vertices.",
+  "lesson": "p-graphs/dfs-for-a-path-or-a-cycle",
+  "examples": [
+    "dfs"
+  ],
+  "cases": [
+    {
+      "label": "Target after two edges",
+      "input": "Vertices 0 through 3\nEdges 0 → 1, 1 → 2\nStart 0, target 2",
+      "expected": "true"
+    },
+    {
+      "label": "Try the second branch",
+      "input": "Vertices 0 through 4\nEdges 0 → 1, 0 → 2, 2 → 3, 1 → 4\nStart 0, target 4",
+      "expected": "true"
+    },
+    {
+      "label": "Cycle with unreachable target",
+      "input": "Vertices 0 through 3\nEdges 0 → 1, 1 → 2, 2 → 0\nStart 0, target 3",
+      "expected": "false"
+    },
+    {
+      "label": "Wrong direction",
+      "input": "Vertices 0 through 2\nEdges 0 → 1, 1 → 2\nStart 2, target 0",
+      "expected": "false"
+    },
+    {
+      "label": "Same vertex",
+      "input": "Vertices 0 through 0\nEdges none\nStart 0, target 0",
+      "expected": "true"
+    }
+  ]
+}

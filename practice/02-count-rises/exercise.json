@@ -1,0 +1,37 @@
+{
+  "id": "02-count-rises",
+  "title": "Count rises in a list",
+  "group": "Arrays and linked lists",
+  "prompt": "Count the adjacent pairs where the second value is larger than the first. Return 0 for an empty or single-node list. Keep the input links as supplied.",
+  "lesson": "p-lists/walk-count-search-or-relink",
+  "examples": [
+    "list-walk"
+  ],
+  "cases": [
+    {
+      "label": "Two rises",
+      "input": "List [2, 4, 3, 5, 5]",
+      "expected": "2"
+    },
+    {
+      "label": "Each pair rises",
+      "input": "List [0, 1, 2, 3]",
+      "expected": "3"
+    },
+    {
+      "label": "Ties and falls",
+      "input": "List [3, 3, 2]",
+      "expected": "0"
+    },
+    {
+      "label": "Empty",
+      "input": "List []",
+      "expected": "0"
+    },
+    {
+      "label": "One node",
+      "input": "List [4]",
+      "expected": "0"
+    }
+  ]
+}

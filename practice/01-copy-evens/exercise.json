@@ -1,0 +1,32 @@
+{
+  "id": "01-copy-evens",
+  "title": "Fill an output array",
+  "group": "Arrays and linked lists",
+  "prompt": "Copy the even values from values into out, in the same order. Return the number written. The caller supplies n slots and expects you to leave all unused slots alone.",
+  "lesson": "p-start/c-basics-to-keep-handy",
+  "examples": [
+    "array-count"
+  ],
+  "cases": [
+    {
+      "label": "Mixed values",
+      "input": "Values [4, 5, 0, 7]",
+      "expected": "count 2, out [4, 0, -99, -99]"
+    },
+    {
+      "label": "All kept",
+      "input": "Values [-4, 0, 2]",
+      "expected": "count 3, out [-4, 0, 2]"
+    },
+    {
+      "label": "None kept",
+      "input": "Values [-3, 1, 5]",
+      "expected": "count 0, out [-99, -99, -99]"
+    },
+    {
+      "label": "Empty",
+      "input": "Values []",
+      "expected": "count 0, out []"
+    }
+  ]
+}

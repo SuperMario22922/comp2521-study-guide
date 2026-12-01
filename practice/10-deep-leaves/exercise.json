@@ -1,0 +1,37 @@
+{
+  "id": "10-deep-leaves",
+  "title": "Count leaves at or beyond a depth",
+  "group": "Trees and BSTs",
+  "prompt": "A leaf qualifies when it is at least pathLength edges from the root. Count the qualifying leaves. The root has depth 0 and an empty tree has no leaves.",
+  "lesson": "p-trees/add-a-depth-or-height-condition",
+  "examples": [
+    "tree-levels"
+  ],
+  "cases": [
+    {
+      "label": "Skip a shallow leaf",
+      "input": "Insertion order [7, 4, 12, 3]\nMinimum depth 2",
+      "expected": "1"
+    },
+    {
+      "label": "Root qualifies as leaf",
+      "input": "Insertion order [7]\nMinimum depth 0",
+      "expected": "1"
+    },
+    {
+      "label": "All leaves qualify",
+      "input": "Insertion order [7, 4, 12, 3]\nMinimum depth 0",
+      "expected": "2"
+    },
+    {
+      "label": "Empty",
+      "input": "Insertion order []\nMinimum depth 2",
+      "expected": "0"
+    },
+    {
+      "label": "No leaf reaches the depth",
+      "input": "Insertion order [7, 4, 12]\nMinimum depth 3",
+      "expected": "0"
+    }
+  ]
+}

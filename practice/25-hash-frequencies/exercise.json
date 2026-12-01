@@ -1,0 +1,32 @@
+{
+  "id": "25-hash-frequencies",
+  "title": "Count frequencies using the supplied map",
+  "group": "Extra practice · Hash tables",
+  "prompt": "Use the supplied HashTable ADT. Return a new table mapping each input value to its number of occurrences. The input integers for this drill are nonnegative. The caller will free the table.",
+  "lesson": "p-hash/count-or-remember-values",
+  "examples": [
+    "hash-frequencies"
+  ],
+  "cases": [
+    {
+      "label": "Repeated values",
+      "input": "Values [3, 5, 3, 3]\nLook up keys [3, 5, 8]",
+      "expected": "size 2; counts [3, 1, 0]"
+    },
+    {
+      "label": "Zero and colliding keys",
+      "input": "Values [0, 10, 20, 10]\nLook up keys [0, 10, 20, 30]",
+      "expected": "size 3; counts [1, 2, 1, 0]"
+    },
+    {
+      "label": "Empty input",
+      "input": "Values []\nLook up keys [0, 1]",
+      "expected": "size 0; counts [0, 0]"
+    },
+    {
+      "label": "Enough keys to grow the table",
+      "input": "Values [1, 2, 3, 4, 5, 6, 7, 8, 9, 8]\nLook up keys [4, 8, 9, 10]",
+      "expected": "size 9; counts [1, 2, 1, 0]"
+    }
+  ]
+}

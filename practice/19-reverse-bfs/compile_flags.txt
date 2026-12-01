@@ -1,0 +1,4 @@
+-Wall
+-Wvla
+-I../common
+-I../support/directed

@@ -1,0 +1,37 @@
+{
+  "id": "13-minimum-gap",
+  "title": "Find the closest keys at a BST level",
+  "group": "Trees and BSTs",
+  "prompt": "At the target level, find the smallest difference between any two keys. The root has level 0. Return 0 if there are fewer than two keys on the level.",
+  "lesson": "p-trees/compare-two-trees-or-collect-selected-keys",
+  "examples": [
+    "tree-min-diff"
+  ],
+  "cases": [
+    {
+      "label": "Closest pair in left subtree",
+      "input": "Insertion order [7, 4, 12, 3, 5, 11, 20]\nLevel 2",
+      "expected": "2"
+    },
+    {
+      "label": "Closest pair crosses the root",
+      "input": "Insertion order [10, 5, 15, 2, 9, 11, 17]\nLevel 2",
+      "expected": "2"
+    },
+    {
+      "label": "Single node at level",
+      "input": "Insertion order [7, 5, 3]\nLevel 2",
+      "expected": "0"
+    },
+    {
+      "label": "Root level",
+      "input": "Insertion order [7, 5, 9]\nLevel 0",
+      "expected": "0"
+    },
+    {
+      "label": "Empty",
+      "input": "Insertion order []\nLevel 1",
+      "expected": "0"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "03-recursive-append",
+  "title": "Recursively append two lists",
+  "group": "Arrays and linked lists",
+  "prompt": "Return the first node of the joined list. Reuse the original nodes with recursion. The two inputs are separate. For an empty first list, return the second head directly.",
+  "lesson": "p-lists/walk-count-search-or-relink",
+  "examples": [
+    "append-recursive"
+  ],
+  "cases": [
+    {
+      "label": "Join after the tail",
+      "input": "First list [4, 2]\nSecond list [7, 9]",
+      "expected": "[4, 2, 7, 9]; reused nodes"
+    },
+    {
+      "label": "First empty",
+      "input": "First list []\nSecond list [8]",
+      "expected": "[8]; reused nodes"
+    },
+    {
+      "label": "Second empty",
+      "input": "First list [1]\nSecond list []",
+      "expected": "[1]; reused nodes"
+    },
+    {
+      "label": "Both empty",
+      "input": "First list []\nSecond list []",
+      "expected": "[]; reused nodes"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "16-day-trip",
+  "title": "Find every permitted day-trip destination",
+  "group": "Graph programming",
+  "prompt": "A destination is allowed if you can get there on one standard road, one fast road, or two fast roads. Write each distinct destination in increasing vertex order, skip the start, and return how many entries you wrote.",
+  "lesson": "p-graphs/read-a-matrix-and-fill-the-answer-array",
+  "examples": [
+    "day-trip"
+  ],
+  "cases": [
+    {
+      "label": "Use both road types",
+      "input": "Vertices 0 through 4\nEdges 0–1 (STD), 0–2 (FAST), 2–3 (FAST)\nStart 0",
+      "expected": "[1, 2, 3]"
+    },
+    {
+      "label": "Mixing road types is disallowed",
+      "input": "Vertices 0 through 3\nEdges 0–1 (STD), 1–2 (FAST), 2–3 (FAST)\nStart 0",
+      "expected": "[1]"
+    },
+    {
+      "label": "Same place by several routes",
+      "input": "Vertices 0 through 3\nEdges 0–1 (FAST), 0–2 (FAST), 1–2 (FAST), 2–3 (STD)\nStart 0",
+      "expected": "[1, 2]"
+    },
+    {
+      "label": "Isolated start",
+      "input": "Vertices 0 through 2\nEdges 0–1 (FAST)\nStart 2",
+      "expected": "[]"
+    }
+  ]
+}

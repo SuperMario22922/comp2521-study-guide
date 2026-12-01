@@ -1,0 +1,3 @@
+-Wall
+-Wvla
+-I../common

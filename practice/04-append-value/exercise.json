@@ -1,0 +1,27 @@
+{
+  "id": "04-append-value",
+  "title": "Append a new node",
+  "group": "Arrays and linked lists",
+  "prompt": "Use the supplied newNode helper. Append to a list that has first and last pointers. Update both fields when you add its first node.",
+  "lesson": "p-pointers/append-one-value-to-an-output-list",
+  "examples": [
+    "append-value"
+  ],
+  "cases": [
+    {
+      "label": "First node",
+      "input": "Start with []\nAppend 4",
+      "expected": "[4]"
+    },
+    {
+      "label": "After a tail",
+      "input": "Start with [4, 5]\nAppend 7",
+      "expected": "[4, 5, 7]"
+    },
+    {
+      "label": "Duplicate value",
+      "input": "Start with [5]\nAppend 5",
+      "expected": "[5, 5]"
+    }
+  ]
+}

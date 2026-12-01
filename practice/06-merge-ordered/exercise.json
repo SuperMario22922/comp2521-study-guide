@@ -1,0 +1,32 @@
+{
+  "id": "06-merge-ordered",
+  "title": "Merge two sorted lists",
+  "group": "Arrays and linked lists",
+  "prompt": "Build a fresh sorted list from the two supplied sorted lists. Use ListNew and newNode. Keep duplicate values and leave both inputs alone.",
+  "lesson": "p-lists/a-new-sorted-list",
+  "examples": [
+    "merge-ordered"
+  ],
+  "cases": [
+    {
+      "label": "Interleaved, with a tie",
+      "input": "Left [1, 4]\nRight [2, 4, 8]",
+      "expected": "[1, 2, 4, 4, 8]"
+    },
+    {
+      "label": "Left exhausted",
+      "input": "Left []\nRight [1, 3]",
+      "expected": "[1, 3]"
+    },
+    {
+      "label": "Right exhausted",
+      "input": "Left [-3, 0]\nRight []",
+      "expected": "[-3, 0]"
+    },
+    {
+      "label": "Both empty",
+      "input": "Left []\nRight []",
+      "expected": "[]"
+    }
+  ]
+}

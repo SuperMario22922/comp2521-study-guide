@@ -1,0 +1,32 @@
+{
+  "id": "14-tree-level-order",
+  "title": "Traverse a tree in level order",
+  "group": "Trees and BSTs",
+  "prompt": "Write the node values to out one level at a time, left to right within each level. Return how many values you wrote. The caller provides enough room. Try the supplied Lab 04 queue, which holds node pointers.",
+  "lesson": "p-trees/traverse-the-tree",
+  "examples": [
+    "tree-traversal"
+  ],
+  "cases": [
+    {
+      "label": "Two different branch sizes",
+      "input": "Insertion order [7, 4, 12, 3, 11, 2]",
+      "expected": "[7, 4, 12, 3, 11, 2]"
+    },
+    {
+      "label": "Right child then left descendant",
+      "input": "Insertion order [4, 8, 6]",
+      "expected": "[4, 8, 6]"
+    },
+    {
+      "label": "Empty",
+      "input": "Insertion order []",
+      "expected": "[]"
+    },
+    {
+      "label": "One node",
+      "input": "Insertion order [8]",
+      "expected": "[8]"
+    }
+  ]
+}

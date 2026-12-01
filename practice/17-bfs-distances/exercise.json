@@ -1,0 +1,37 @@
+{
+  "id": "17-bfs-distances",
+  "title": "Implement BFS with the supplied queue",
+  "group": "Graph programming",
+  "prompt": "Fill distance[v] with the fewest edges from start to v in a directed graph. Use −1 for unreachable vertices and 0 for the start. Graph.h exposes the outgoing lists. Queue.h already gives you enqueue and dequeue.",
+  "lesson": "p-graphs/bfs-with-the-course-queue",
+  "examples": [
+    "bfs"
+  ],
+  "cases": [
+    {
+      "label": "Two branches and an isolated vertex",
+      "input": "Vertices 0 through 4\nEdges 0 → 1, 0 → 2, 1 → 3\nStart 0",
+      "expected": "[0, 1, 1, 2, -1]"
+    },
+    {
+      "label": "Two parents discover the same vertex",
+      "input": "Vertices 0 through 4\nEdges 0 → 1, 0 → 2, 1 → 3, 2 → 3, 3 → 4\nStart 0",
+      "expected": "[0, 1, 1, 2, 3]"
+    },
+    {
+      "label": "Long route and shortcut",
+      "input": "Vertices 0 through 4\nEdges 0 → 1, 1 → 2, 2 → 3, 0 → 3, 3 → 4\nStart 0",
+      "expected": "[0, 1, 2, 1, 2]"
+    },
+    {
+      "label": "Follow outgoing arrows only",
+      "input": "Vertices 0 through 3\nEdges 0 → 1, 1 → 2, 2 → 0, 3 → 1\nStart 1",
+      "expected": "[2, 0, 1, -1]"
+    },
+    {
+      "label": "Start has no outgoing edges",
+      "input": "Vertices 0 through 2\nEdges 1 → 0\nStart 0",
+      "expected": "[0, -1, -1]"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "24-kruskal",
+  "title": "Build a minimum spanning tree with Kruskal",
+  "group": "Extra practice · Weighted graphs",
+  "prompt": "Consider edges in order of increasing weight. Use the supplied priority queue to get that order, and check for a path before accepting each edge. Return a new graph with the same vertices and a minimum-weight spanning tree. Return NULL if the input is disconnected. Leave the input graph alone.",
+  "lesson": "p-weighted/kruskal-to-join-separate-parts",
+  "examples": [
+    "kruskal"
+  ],
+  "cases": [
+    {
+      "label": "Use two cheapest edges",
+      "input": "Vertices 0 through 2\nEdges 0–1 (7), 0–2 (2), 1–2 (3)",
+      "expected": "edges 2; weight 5; connected yes"
+    },
+    {
+      "label": "Skip an edge that would close a cycle",
+      "input": "Vertices 0 through 3\nEdges 0–1 (1), 1–2 (2), 0–2 (3), 2–3 (10)",
+      "expected": "edges 3; weight 13; connected yes"
+    },
+    {
+      "label": "Ties allow several valid MSTs",
+      "input": "Vertices 0 through 3\nEdges 0–1 (2), 0–2 (2), 1–3 (2), 2–3 (2)",
+      "expected": "edges 3; weight 6; connected yes"
+    },
+    {
+      "label": "Disconnected graph",
+      "input": "Vertices 0 through 3\nEdges 0–1 (1), 2–3 (2)",
+      "expected": "NULL"
+    },
+    {
+      "label": "A single vertex needs zero edges",
+      "input": "Vertices 0 through 0\nEdges none",
+      "expected": "edges 0; weight 0; connected yes"
+    }
+  ]
+}

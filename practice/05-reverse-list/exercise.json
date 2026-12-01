@@ -1,0 +1,27 @@
+{
+  "id": "05-reverse-list",
+  "title": "Reverse a linked list",
+  "group": "Arrays and linked lists",
+  "prompt": "Reverse next links using the original nodes, and return the new head. An empty list returns NULL. The old first node must end up last.",
+  "lesson": "p-lists/walk-count-search-or-relink",
+  "examples": [
+    "reverse-list"
+  ],
+  "cases": [
+    {
+      "label": "Reverse three links",
+      "input": "List [4, 2, 7]",
+      "expected": "[7, 2, 4]"
+    },
+    {
+      "label": "Single node",
+      "input": "List [4]",
+      "expected": "[4]"
+    },
+    {
+      "label": "Empty",
+      "input": "List []",
+      "expected": "[]"
+    }
+  ]
+}

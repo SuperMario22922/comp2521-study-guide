@@ -1,0 +1,32 @@
+{
+  "id": "27-tree-counts",
+  "title": "Count all nodes and count just the leaves",
+  "group": "Trees and BSTs",
+  "prompt": "Write two recursive functions. Count every node in countNodes. Count only nodes with two missing children in countLeaves. An empty subtree contributes zero to both.",
+  "lesson": "p-trees/counting-all-nodes-or-only-leaves",
+  "examples": [
+    "tree-counts"
+  ],
+  "cases": [
+    {
+      "label": "Two leaves",
+      "input": "Insertion order [7, 4, 12, 3, 11]",
+      "expected": "nodes 5; leaves 2"
+    },
+    {
+      "label": "The root is a leaf",
+      "input": "Insertion order [7]",
+      "expected": "nodes 1; leaves 1"
+    },
+    {
+      "label": "Only one leaf on a chain",
+      "input": "Insertion order [4, 6, 8, 10]",
+      "expected": "nodes 4; leaves 1"
+    },
+    {
+      "label": "Empty",
+      "input": "Insertion order []",
+      "expected": "nodes 0; leaves 0"
+    }
+  ]
+}

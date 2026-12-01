@@ -1,0 +1,30 @@
+{
+  "id": "29-nodes-not-in-cycle",
+  "title": "Find the vertices outside directed cycles",
+  "group": "Graph programming",
+  "prompt": "For each vertex, write 0 if it lies on a directed cycle and 1 if it does not. A self-loop counts. A vertex that only leads to a cycle is outside it. Use GraphNumVertices and GraphIsAdjacent from Graph.h.",
+  "lesson": "p-graphs/dfs-for-a-path-or-a-cycle",
+  "examples": [],
+  "cases": [
+    {
+      "label": "An edge leads into a cycle",
+      "input": "Vertices 0 through 3\nEdges 0 → 1, 1 → 2, 2 → 1, 2 → 3",
+      "expected": "[1, 0, 0, 1]"
+    },
+    {
+      "label": "All vertices on the same cycle",
+      "input": "Vertices 0 through 2\nEdges 0 → 1, 1 → 2, 2 → 0",
+      "expected": "[0, 0, 0]"
+    },
+    {
+      "label": "A self-loop in a separate part",
+      "input": "Vertices 0 through 3\nEdges 0 → 1, 2 → 2",
+      "expected": "[1, 1, 0, 1]"
+    },
+    {
+      "label": "No cycles",
+      "input": "Vertices 0 through 2\nEdges 0 → 1, 0 → 2, 1 → 2",
+      "expected": "[1, 1, 1]"
+    }
+  ]
+}

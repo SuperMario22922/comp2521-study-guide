@@ -1,0 +1,42 @@
+{
+  "id": "26-two-sum",
+  "title": "Find two values that sum to a target",
+  "group": "Extra practice · Hash tables",
+  "prompt": "Return true if two different positions hold values that add to target. You can use the supplied hash table to remember earlier values. The array values in this drill are nonnegative.",
+  "lesson": "p-hash/count-or-remember-values",
+  "examples": [
+    "hash-two-sum"
+  ],
+  "cases": [
+    {
+      "label": "Two equal values at different positions",
+      "input": "Values [12, 6, 3, 3, 7, 8]\nTarget 6",
+      "expected": "true"
+    },
+    {
+      "label": "One item cannot be reused",
+      "input": "Values [3]\nTarget 6",
+      "expected": "false"
+    },
+    {
+      "label": "Both values are zero",
+      "input": "Values [0, 0]\nTarget 0",
+      "expected": "true"
+    },
+    {
+      "label": "No pair exists",
+      "input": "Values [2, 4, 8]\nTarget 7",
+      "expected": "false"
+    },
+    {
+      "label": "Empty input",
+      "input": "Values []\nTarget 0",
+      "expected": "false"
+    },
+    {
+      "label": "A negative target",
+      "input": "Values [0, 1, 2]\nTarget -1",
+      "expected": "false"
+    }
+  ]
+}

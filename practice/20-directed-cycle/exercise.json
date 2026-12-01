@@ -1,0 +1,37 @@
+{
+  "id": "20-directed-cycle",
+  "title": "Detect a directed cycle",
+  "group": "Graph programming",
+  "prompt": "Return true if any part of the graph contains a directed cycle. Handle graphs with several disconnected parts. A self-loop counts as a cycle.",
+  "lesson": "p-graphs/dfs-for-a-path-or-a-cycle",
+  "examples": [
+    "cycle"
+  ],
+  "cases": [
+    {
+      "label": "An edge leads back to the start",
+      "input": "Vertices 0 through 2\nEdges 0 → 1, 1 → 2, 2 → 0",
+      "expected": "true"
+    },
+    {
+      "label": "Two routes to one vertex",
+      "input": "Vertices 0 through 2\nEdges 0 → 1, 0 → 2, 1 → 2",
+      "expected": "false"
+    },
+    {
+      "label": "Cycle is in another component",
+      "input": "Vertices 0 through 4\nEdges 0 → 1, 2 → 3, 3 → 4, 4 → 2",
+      "expected": "true"
+    },
+    {
+      "label": "A self-loop",
+      "input": "Vertices 0 through 1\nEdges 1 → 1",
+      "expected": "true"
+    },
+    {
+      "label": "No edges",
+      "input": "Vertices 0 through 3\nEdges none",
+      "expected": "false"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Compile and run the COMP2521 programming drills one case at a time."""
+
+import argparse
+import json
+import math
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+sys.dont_write_bytecode = True
+from common.report import Report
+
+
+ROOT = Path(__file__).resolve().parent
+RESULT_MARKER = "@@RESULT@@"
+
+
+def build(folder, binary, args):
+    flags = "-fsanitize=address,undefined -fno-omit-frame-pointer" if args.sanitize else ""
+    command = [
+        "make", "-B", "-s", "--no-print-directory", "build-exercise",
+        f"AUTOTEST_BINARY={binary}", f"AUTOTEST_FLAGS={flags}",
+    ]
+    try:
+        result = subprocess.run(
+            command, cwd=folder, capture_output=True, text=True, errors="replace", timeout=60
+        )
+    except (OSError, subprocess.TimeoutExpired) as error:
+        print(f"BUILD FAILED: {error}")
+        return False
+
+    if result.returncode:
+        print("BUILD FAILED\n" + (result.stdout + result.stderr).rstrip())
+        return False
+    return True
+
+
+def output_text(output):
+    if isinstance(output, bytes):
+        return output.decode(errors="replace")
+    return output or ""
+
+
+def run_case(binary, number, case, report, timeout):
+    try:
+        result = subprocess.run(
+            [str(binary), str(number)], stdin=subprocess.DEVNULL,
+            capture_output=True, text=True, errors="replace", timeout=timeout,
+        )
+    except subprocess.TimeoutExpired as error:
+        report.result(False, number, case["label"])
+        report.details(
+            case, f"<no result: timed out after {timeout:g}s>",
+            output_text(error.stdout) + output_text(error.stderr),
+            "The function did not finish.",
+        )
+        return False
+
+    debug, marker, output = result.stdout.rpartition(RESULT_MARKER)
+    if result.returncode != 0 or not marker:
+        report.result(False, number, case["label"])
+        report.exit_failure(case, result.returncode, result.stdout + result.stderr)
+        return False
+
+    actual, _, trailing = output.partition("\n")
+    passed = actual == case["expected"]
+    report.result(passed, number, case["label"])
+    if not passed or report.verbose:
+        report.details(case, actual, debug + trailing + result.stderr)
+    return passed
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("exercise", nargs="?", help="exercise directory or slug")
+    parser.add_argument("--list", action="store_true", help="list exercises or cases for one exercise")
+    parser.add_argument("--all", action="store_true", help="run every exercise")
+    parser.add_argument("--case", type=int, help="run one numbered case (starts at 1)")
+    parser.add_argument("--timeout", type=float, default=3, help="seconds per case (default 3)")
+    parser.add_argument("--sanitize", action="store_true", help="enable address and undefined-behaviour sanitizers")
+    parser.add_argument("--compile-only", action="store_true", help="only check that the code compiles")
+    parser.add_argument("--color", choices=["auto", "always", "never"], default="auto", help="terminal colours")
+    parser.add_argument("--no-color", action="store_true", help="disable terminal colours")
+    parser.add_argument("--verbose", action="store_true", help="show passing case details and program output")
+    args = parser.parse_args()
+    if not math.isfinite(args.timeout) or args.timeout <= 0:
+        parser.error("--timeout must be a positive number of seconds")
+
+    files = sorted(ROOT.glob("*/exercise.json"))
+    if args.exercise:
+        target = Path(args.exercise).resolve()
+        files = [
+            file for file in files
+            if file.parent == target or file.parent.name == args.exercise
+            or file.parent.name.partition("-")[2] == args.exercise
+        ]
+        if len(files) != 1:
+            parser.error("exercise must be a directory or slug; use --list")
+    elif not args.all and not args.list:
+        parser.print_help()
+        return 0
+    if args.case is not None and (len(files) != 1 or args.case < 1):
+        parser.error("--case needs one exercise and a positive case number")
+
+    report = Report("never" if args.no_color else args.color, args.verbose)
+    total_pass = total_fail = build_failures = 0
+    for file in files:
+        info = json.loads(file.read_text(encoding="utf-8"))
+        cases = info["cases"]
+        if args.case is not None and args.case > len(cases):
+            parser.error(f"--case must be between 1 and {len(cases)} for this exercise")
+        if args.list:
+            if args.exercise:
+                for number, case in enumerate(cases, 1):
+                    print(f"{number:3}: {case['label']}")
+            else:
+                print(f"{file.parent.name} ({len(cases)} tests)")
+            continue
+
+        print(f"\n{info['title']}", flush=True)
+        with tempfile.TemporaryDirectory(prefix="comp2521-practice-") as temp:
+            binary = Path(temp) / "testExercise"
+            if not build(file.parent, binary, args):
+                build_failures += 1
+                continue
+            if args.compile_only:
+                print("Build OK")
+                continue
+
+            numbers = [args.case] if args.case is not None else range(1, len(cases) + 1)
+            passed = sum(
+                run_case(binary, number, cases[number - 1], report, args.timeout)
+                for number in numbers
+            )
+            count = len(numbers)
+            print(report.paint(f"{passed}/{count} passed", "32" if passed == count else "1;31"))
+            total_pass += passed
+            total_fail += count - passed
+
+    if not args.list:
+        passed = report.paint(f"{total_pass} passed", "32")
+        failed = report.paint(f"{total_fail} failed", "31" if total_fail else "32")
+        print(f"\nTotal: {passed}, {failed}, {build_failures} build failures.")
+    return int(bool(total_fail or build_failures))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,32 @@
+{
+  "id": "09-count-level",
+  "title": "Count the nodes at one level",
+  "group": "Trees and BSTs",
+  "prompt": "Return the number of nodes exactly level edges from the root. The root is at level 0. An empty tree or a level beyond the last node gives 0.",
+  "lesson": "p-trees/add-a-depth-or-height-condition",
+  "examples": [
+    "tree-levels"
+  ],
+  "cases": [
+    {
+      "label": "Root only",
+      "input": "Insertion order [7, 4, 12, 3, 11]\nLevel 0",
+      "expected": "1"
+    },
+    {
+      "label": "Sparse level",
+      "input": "Insertion order [7, 4, 12, 3, 11]\nLevel 2",
+      "expected": "2"
+    },
+    {
+      "label": "Beyond the leaves",
+      "input": "Insertion order [7, 4, 12]\nLevel 2",
+      "expected": "0"
+    },
+    {
+      "label": "Empty",
+      "input": "Insertion order []\nLevel 0",
+      "expected": "0"
+    }
+  ]
+}

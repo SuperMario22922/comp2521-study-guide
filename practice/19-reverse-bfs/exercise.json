@@ -1,0 +1,32 @@
+{
+  "id": "19-reverse-bfs",
+  "title": "Find who can reach a target",
+  "group": "Graph programming",
+  "prompt": "Fill distance[v] with the shortest directed distance from v to target, provided it is at most limit. Use −1 for anything beyond the limit or unreachable. The target has distance 0. This starter gives you a matrix and its adjacency check.",
+  "lesson": "p-graphs/reachability-with-a-queue-or-recursion",
+  "examples": [
+    "reverse-bfs"
+  ],
+  "cases": [
+    {
+      "label": "Look in the right direction",
+      "input": "Vertices 0 through 3\nEdges 1 → 0, 0 → 2, 3 → 1\nTarget 0, limit 1",
+      "expected": "[0, 1, -1, -1]"
+    },
+    {
+      "label": "Include a vertex at the limit",
+      "input": "Vertices 0 through 3\nEdges 1 → 0, 0 → 2, 3 → 1\nTarget 0, limit 2",
+      "expected": "[0, 1, -1, 2]"
+    },
+    {
+      "label": "Limit zero",
+      "input": "Vertices 0 through 2\nEdges 1 → 0, 2 → 1\nTarget 0, limit 0",
+      "expected": "[0, -1, -1]"
+    },
+    {
+      "label": "A cycle and two incoming routes",
+      "input": "Vertices 0 through 4\nEdges 1 → 0, 2 → 0, 3 → 1, 3 → 2, 0 → 3, 4 → 3\nTarget 0, limit 3",
+      "expected": "[0, 1, 1, 2, 3]"
+    }
+  ]
+}

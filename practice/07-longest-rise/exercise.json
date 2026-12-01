@@ -1,0 +1,37 @@
+{
+  "id": "07-longest-rise",
+  "title": "Find the first longest rising run",
+  "group": "Arrays and linked lists",
+  "prompt": "Return the original node where the longest strictly rising run begins. Keep the earlier run on a tie. A single node is a valid run. An empty list returns NULL.",
+  "lesson": "p-lists/current-candidate-and-best-answer",
+  "examples": [
+    "longest-rise"
+  ],
+  "cases": [
+    {
+      "label": "Longest reaches the tail",
+      "input": "List [2, 3, 0, 1, 2, 4]",
+      "expected": "index 2, value 0"
+    },
+    {
+      "label": "First tie",
+      "input": "List [4, 5, 1, 2]",
+      "expected": "index 0, value 4"
+    },
+    {
+      "label": "Equal neighbours",
+      "input": "List [3, 3, 4]",
+      "expected": "index 1, value 3"
+    },
+    {
+      "label": "One node",
+      "input": "List [9]",
+      "expected": "index 0, value 9"
+    },
+    {
+      "label": "Empty",
+      "input": "List []",
+      "expected": "NULL"
+    }
+  ]
+}
