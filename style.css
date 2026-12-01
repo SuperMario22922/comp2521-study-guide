@@ -289,6 +289,8 @@ caption { padding: .4rem 0; text-align: left; color: var(--muted); font-size: .8
 .reference-topics a:hover { background: #dbe8f2; }
 .reference-group { margin-top: 1.45rem; scroll-margin-top: 115px; }
 .reference-group h2 { margin-bottom: .42rem; }
+/* Category links move focus to a heading so Tab continues within that section. */
+.reference-group > h2[tabindex="-1"]:focus-visible { outline: none; }
 .reference-heading { margin-top: 1.1rem; }
 .ref-title { min-width: 8rem; font-weight: 720; }
 .ref-purpose { display: block; margin-bottom: .24rem; }
