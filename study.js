@@ -96,7 +96,7 @@ function renderLesson(group, lesson, entries) {
       <h2>${escapeHtml(block.title)}</h2>
       ${sort ? `<div class="lesson-sort-summary">
         <p><strong>Time</strong> ${inlineCodeMarkup(sort[3])}</p>
-        ${sortPropertiesMarkup(sort[5])}
+        ${sortPropertiesMarkup(sort[5], sort[7])}
       </div>` : ""}
       ${block.html}
       ${examples.map(id => renderCodeExample(id, drills.filter(entry => entry.example === id).map(entry => entry.drill))).join("")}
@@ -268,7 +268,7 @@ function renderReference(group) {
       <h2 tabindex="-1">${escapeHtml(heading)}</h2>
       ${heading === "Sorting" ? '<p class="sort-terms"><strong>Stable</strong> keeps ties in their original order. <strong>Adaptive</strong> uses order already in the input. <strong>In-place</strong> sorts in the original array without a temporary array.</p>' : ""}
       <div class="table-scroll"><table role="table"><thead><tr><th scope="col">Topic</th><th scope="col">What it’s for and how it works</th><th scope="col">Cost or check</th></tr></thead>
-      <tbody role="rowgroup">${rows.map(([title, purpose, method, cost, href, , sortSummary]) => `<tr role="row">
+      <tbody role="rowgroup">${rows.map(([title, purpose, method, cost, href, , sortSummary, sortedSide]) => `<tr role="row">
         <th class="ref-title" scope="row" role="rowheader"><a href="#${href}">${escapeHtml(title)}</a></th>
         <td role="cell"><strong class="ref-purpose">${inlineCodeMarkup(purpose)}</strong>
           ${typeof method === "string" ? inlineCodeMarkup(method) : method.map(([label, text]) =>
@@ -277,7 +277,7 @@ function renderReference(group) {
         <td class="ref-cost" role="cell">${sortSummary ? `
           <div><strong>Best:</strong> ${inlineCodeMarkup(sortSummary[0])}</div>
           <div><strong>Worst:</strong> ${inlineCodeMarkup(sortSummary[1])}</div>
-          ${sortPropertiesMarkup(sortSummary[2])}` : referenceCostMarkup(cost)}
+          ${sortPropertiesMarkup(sortSummary[2], sortedSide)}` : referenceCostMarkup(cost)}
         </td>
       </tr>`).join("")}</tbody></table></div></section>`).join("")}
   </section>`;
@@ -315,11 +315,12 @@ function referenceCostMarkup(cost) {
   }).join("\n");
 }
 
-function sortPropertiesMarkup([stability, adaptiveness, space]) {
+function sortPropertiesMarkup([stability, adaptiveness, space], sortedSide) {
   return `<ul class="sort-properties" aria-label="Sorting properties">
     <li>${escapeHtml(stability)}</li>
     <li>${escapeHtml(adaptiveness)}</li>
     <li><strong>In-place?</strong> ${inlineCodeMarkup(space)}</li>
+    ${sortedSide ? `<li><strong>Sorted part:</strong> ${escapeHtml(sortedSide)}</li>` : ""}
   </ul>`;
 }
 
