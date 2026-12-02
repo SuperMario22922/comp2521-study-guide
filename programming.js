@@ -172,6 +172,63 @@ void bfsComponents(Graph g, int src, int *component_of, int comp_no) {
     QueueFree(q);
 }`)}</code></pre>
       </section>
+      <section id="detect-a-cycle-using-bfs" class="snippet-entry">
+        <h3>Detect a cycle in a simple undirected graph using BFS</h3>
+        <pre><code class="language-c">${escapeHtml(`bool bfsHelper(Graph g, int src, int *pred);
+
+bool hasCycle(Graph g) {
+    int *pred = malloc(sizeof(int) * GraphNumVertices(g));
+
+    for (int i = 0; i < GraphNumVertices(g); i++) {
+        pred[i] = -1;
+    }
+
+    // Check every connected component (for if the graph is disconnected)
+    for (int source = 0; source < GraphNumVertices(g); source++) {
+        if (pred[source] == -1) {
+            bool answer = bfsHelper(g, source, pred);
+
+            if (answer == true) {
+                free(pred);
+                return true;
+            }
+        }
+    }
+
+    free(pred);
+    return false;
+}
+
+bool bfsHelper(Graph g, int src, int *pred) {
+    Queue q = QueueNew();
+
+    pred[src] = src;
+    QueueEnqueue(q, src);
+
+    while (QueueSize(q) > 0) {
+        int removed = QueueDequeue(q);
+
+        for (int destination = 0; destination < GraphNumVertices(g); destination++) {
+            if (GraphIsAdjacent(g, removed, destination)) {
+                // Unvisited vertex
+                if (pred[destination] == -1) {
+                    pred[destination] = removed;
+                    QueueEnqueue(q, destination);
+                }
+
+                // Already visited and not the predecessor
+                else if (pred[removed] != destination) {
+                    QueueFree(q);
+                    return true;
+                }
+            }
+        }
+    }
+
+    QueueFree(q);
+    return false;
+}`)}</code></pre>
+      </section>
       <section id="warshall-copy-matrix" class="snippet-entry">
         <h3>Warshall’s algorithm: make a copy of the adjacency matrix</h3>
         <pre><code class="language-c">${escapeHtml(`bool **reachable = malloc(g->nV * sizeof(bool *));
