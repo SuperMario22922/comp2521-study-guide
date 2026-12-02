@@ -10,7 +10,7 @@ const THEORY = [
       <p><code>5 % 2</code></p>`),
     section("AVL balance factor and rotations", `
       <h3>Balance Factor</h3>
-      <p><math display="block"><mi>BF</mi><mo>=</mo><mi>h</mi><mo>(</mo><mtext>left</mtext><mo>)</mo><mo>−</mo><mi>h</mi><mo>(</mo><mtext>right</mtext><mo>)</mo></math></p>
+      <p><math display="block"><mi>BF</mi><mo>=</mo><mi>height</mi><mo>(</mo><mtext>left</mtext><mo>)</mo><mo>−</mo><mi>height</mi><mo>(</mo><mtext>right</mtext><mo>)</mo></math></p>
       <div class="table-scroll">
         <table aria-label="Balance factor">
           <thead>
