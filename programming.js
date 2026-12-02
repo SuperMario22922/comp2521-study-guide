@@ -241,6 +241,60 @@ bool bfsHelper(Graph g, int src, int *pred) {
 
 `)}</code></pre>
       </section>
+      <section id="dijkstra-using-a-priority-queue" class="snippet-entry">
+        <h3>Dijkstra using a priority queue</h3>
+        <p>Include <code>&lt;limits.h&gt;</code> for <code>INT_MAX</code>, the initial distance for unreached vertices. The matrix uses <code>0</code> for no edge, and all distance sums must stay below <code>INT_MAX</code>.</p>
+        <p>For a max-priority queue, use <code>-dist[destination]</code> so the smallest distance is removed first. For a min-priority queue, use <code>dist[destination]</code>.</p>
+        <p>This version assumes <code>PqInsert(pq, vertex, priority)</code> and that <code>PqDelete(pq)</code> returns a vertex. Check the signatures in your supplied <code>Pq.h</code>.</p>
+        <pre><code class="language-c">${escapeHtml(`#include <stdlib.h>
+#include <stdbool.h>
+#include <limits.h> // Provides INT_MAX
+#include "Pq.h"
+
+void dijkstra(Graph g) {
+    int src = 0;
+
+    int *dist = malloc(g->nV * sizeof(int));
+    int *pred = malloc(g->nV * sizeof(int));
+    bool *visited = malloc(g->nV * sizeof(bool));
+
+    for (int i = 0; i < g->nV; i++) {
+        dist[i] = INT_MAX;
+        pred[i] = -1;
+        visited[i] = false;
+    }
+
+    Pq pq = PqNew();
+
+    dist[src] = 0;
+    PqInsert(pq, src, 0);
+
+    while (PqIsEmpty(pq) == false) {
+        int removed = PqDelete(pq);
+        visited[removed] = true;
+
+        for (int destination = 0; destination < g->nV; destination++) {
+            int weight = g->edges[removed][destination];
+
+            if (weight > 0 && visited[destination] == false) {
+                if (dist[removed] + weight < dist[destination]) {
+                    dist[destination] = dist[removed] + weight;
+                    pred[destination] = removed;
+
+                    PqInsert(pq, destination, -dist[destination]);
+                }
+            }
+        }
+    }
+
+    // Use dist and pred arrays here
+
+    PqFree(pq);
+    free(dist);
+    free(pred);
+    free(visited);
+}`)}</code></pre>
+      </section>
       <section id="warshall-copy-matrix" class="snippet-entry">
         <h3>Warshall’s algorithm: make a copy of the adjacency matrix</h3>
         <pre><code class="language-c">${escapeHtml(`bool **reachable = malloc(g->nV * sizeof(bool *));
