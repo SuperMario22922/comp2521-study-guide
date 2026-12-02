@@ -174,6 +174,7 @@ void bfsComponents(Graph g, int src, int *component_of, int comp_no) {
       </section>
       <section id="detect-a-cycle-using-bfs" class="snippet-entry">
         <h3>Detect a cycle in a simple undirected graph using BFS</h3>
+        <p>Uses an exposed adjacency matrix (<code>g-&gt;edges</code>).</p>
         <p>Important part is <code>else if (pred[removed] != destination)</code> since it tells us that a cycle was found.</p>
         <pre><code class="language-c">${escapeHtml(`bool bfsHelper(Graph g, int src, int *pred);
 
@@ -186,13 +187,15 @@ bool hasCycle(Graph g) {
 
     // Check every connected component (for if the graph is disconnected)
     for (int source = 0; source < GraphNumVertices(g); source++) {
-        if (pred[source] == -1) {
-            bool answer = bfsHelper(g, source, pred);
+        if (pred[source] != -1) {
+            continue;
+        }
 
-            if (answer == true) {
-                free(pred);
-                return true;
-            }
+        bool answer = bfsHelper(g, source, pred);
+
+        if (answer == true) {
+            free(pred);
+            return true;
         }
     }
 
@@ -209,8 +212,8 @@ bool bfsHelper(Graph g, int src, int *pred) {
     while (QueueSize(q) > 0) {
         int removed = QueueDequeue(q);
 
-        for (int destination = 0; destination < GraphNumVertices(g); destination++) {
-            if (GraphIsAdjacent(g, removed, destination)) {
+        for (int destination = 0; destination < g->nV; destination++) {
+            if (g->edges[removed][destination] == true) {
                 // Unvisited vertex
                 if (pred[destination] == -1) {
                     pred[destination] = removed;
