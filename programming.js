@@ -179,14 +179,14 @@ void bfsComponents(Graph g, int src, int *component_of, int comp_no) {
         <pre><code class="language-c">${escapeHtml(`bool bfsHelper(Graph g, int src, int *pred);
 
 bool hasCycle(Graph g) {
-    int *pred = malloc(sizeof(int) * GraphNumVertices(g));
+    int *pred = malloc(sizeof(int) * g->nV);
 
-    for (int i = 0; i < GraphNumVertices(g); i++) {
+    for (int i = 0; i < g->nV; i++) {
         pred[i] = -1;
     }
 
     // Check every connected component (for if the graph is disconnected)
-    for (int source = 0; source < GraphNumVertices(g); source++) {
+    for (int source = 0; source < g->nV; source++) {
         if (pred[source] != -1) {
             continue;
         }
