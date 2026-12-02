@@ -343,6 +343,15 @@ caption { padding: .4rem 0; text-align: left; color: var(--muted); font-size: .8
   :where(.compact-navigation) .primary { justify-content: space-between; gap: .42rem; }
   :where(.compact-navigation) .primary a { font-size: .78rem; }
 }
+@media screen and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+  /* Keep the authored sizes when the phone rotates. */
+  :root:where(.stacked-layout) {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  :where(.stacked-layout) .snippets-page pre code { font-size: .8rem; }
+}
 @media screen and (max-width: 550px) {
   .snippets-page pre { padding-inline: .625rem; }
   .snippets-page pre code { font-size: .8rem; }
