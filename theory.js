@@ -27,6 +27,36 @@ const THEORY = [
       <h3>Hamiltonian</h3>
       <p><strong>Hamiltonian Path:</strong> Check if you can visit every vertex in the graph using each vertex exactly once</p>
       <p><strong>Hamiltonian Circuit:</strong> Check if you can visit every vertex in the graph using each vertex exactly once <strong>AND</strong> return to the starting vertex</p>`),
+    section("AVL balance factor and rotations", `
+      <h3>Balance Factor</h3>
+      <p><math display="block"><mi>BF</mi><mo>=</mo><mi>h</mi><mo>(</mo><mtext>left</mtext><mo>)</mo><mo>−</mo><mi>h</mi><mo>(</mo><mtext>right</mtext><mo>)</mo></math></p>
+      <div class="table-scroll">
+        <table aria-label="Balance factor">
+          <thead>
+            <tr><th scope="col">Balance factor</th><th scope="col">Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><math><mi>BF</mi><mo>&gt;</mo><mn>1</mn></math></th><td>Unbalanced, left-heavy</td></tr>
+            <tr><th scope="row"><math><mi>BF</mi><mo>&lt;</mo><mo>−</mo><mn>1</mn></math></th><td>Unbalanced, right-heavy</td></tr>
+            <tr><th scope="row"><math><mi>BF</mi><mo>=</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn></math></th><td>Balanced</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Rotation Cases</h3>
+      <p>Start at the <strong>first unbalanced node when working upwards from the inserted node</strong>. Follow the first two directions towards the inserted node to determine the case.</p>
+      <div class="table-scroll">
+        <table aria-label="Rotation cases">
+          <thead>
+            <tr><th scope="col">Case</th><th scope="col">Required rotation(s)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">LL (Left-Left)</th><td>Right at unbalanced node</td></tr>
+            <tr><th scope="row">RR (Right-Right)</th><td>Left at unbalanced node</td></tr>
+            <tr><th scope="row">LR (Left-Right)</th><td>Left at left child, then right at unbalanced node</td></tr>
+            <tr><th scope="row">RL (Right-Left)</th><td>Right at right child, then left at unbalanced node</td></tr>
+          </tbody>
+        </table>
+      </div>`),
     section("Sums for counting loop iterations", `
       <div class="table-scroll">
         <table class="formula-table">
