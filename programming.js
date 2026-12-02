@@ -187,22 +187,22 @@ bool hasCycle(Graph g) {
 
     // Check every connected component (for if the graph is disconnected)
     for (int source = 0; source < g->nV; source++) {
-    \t// if already looked at that vertex then skip
+        // if already looked at that vertex then skip
         if (pred[source] != -1) {
             continue;
         }
 \t
-\t\t// check cycle
+        // check cycle
         bool answer = bfsHelper(g, source, pred);
 \t
-\t\t// found cycle
+        // found cycle
         if (answer == true) {
             free(pred);
             return true;
         }
     }
 \t
-\t// no cycle
+    // no cycle
     free(pred);
     return false;
 }
