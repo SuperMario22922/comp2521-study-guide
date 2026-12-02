@@ -35,5 +35,214 @@ const PRACTICE = {
     practice("Write one Dijkstra update", "Write C", "You settled vertex 2 at distance 2. The edge from 2 to 1 costs 3, and the old distance to 1 is 7. Write the C that decides whether to replace the distance and predecessor.", "2 + 3 is smaller than 7, so write 5 to distance[1] and 2 to predecessor[1]. Use a strict less-than comparison. Open the lesson for the full loop.", "p-weighted/dijkstra-for-shortest-paths"),
     practice("Build the MST with Prim", "Write C", "Write the priority-queue loop for edges 0–1 (7), 0–2 (2), and 1–2 (3), starting at 0. Which edges does it accept?", "Pop and accept 0–2, then pop and accept 2–1. The tree now has two edges, total weight 5. Only add an edge when its destination has not joined yet.", "p-weighted/prim-to-grow-one-tree"),
     practice("Reject an edge with Kruskal", "Write C", "Suppose 0–1 and 1–2 are already in the result. The next edge is 0–2. What should a DFS check before you insert it?", "The DFS checks whether 0 already reaches 2 in the result. It does, so skip that edge. The full C shows how to reset seen before the next test.", "p-weighted/kruskal-to-join-separate-parts"),
+    practice("Count sorted pairs in a linked list", "Exam 1 · Q1",
+      "Write `int countSortedPairs(struct node *list)`. Count adjacent pairs where the first value is less than or equal to the second. Return 0 for an empty or one-node list. Use no arrays or loops. For example, [4, 4, 3, 5] gives 2.",
+      {
+        text: "Recurse to the next node after checking each pair. This takes `O(n)` time.",
+        code: `
+void countSortedPairsHelper(struct node *list, int *count);
+
+int countSortedPairs(struct node *list) {
+    int count = 0;
+
+    countSortedPairsHelper(list, &count);
+
+    return count;
+}
+
+void countSortedPairsHelper(struct node *list, int *count) {
+    if (list == NULL) {
+        return;
+    }
+
+    if (list->next == NULL) {
+        return;
+    }
+
+    if (list->value <= list->next->value) {
+        *count = *count + 1;
+    }
+
+    countSortedPairsHelper(list->next, count);
+}
+`,
+      }, "p-lists/walk-count-search-or-relink"),
+    practice("Count nodes outside a range in a BST", "Exam 1 · Q2",
+      "Write `int countOutsideRange(struct node *t, int lo, int hi)`. Count nodes with `value <= lo` or `value >= hi`. Count a node once even if it satisfies both conditions. For example, for a BST containing [2, 4, 7, 10, 13] with `lo = 4` and `hi = 10`, return 4.",
+      {
+        text: "Check the current node and visit both subtrees. The boundary values count, and the traversal takes `O(n)` time.",
+        code: `
+void countOutsideRangeHelper(struct node *t, int lo, int hi, int *count);
+
+int countOutsideRange(struct node *t, int lo, int hi) {
+    int count = 0;
+
+    countOutsideRangeHelper(t, lo, hi, &count);
+
+    return count;
+}
+
+void countOutsideRangeHelper(struct node *t, int lo, int hi, int *count) {
+    if (t == NULL) {
+        return;
+    }
+
+    if (t->value <= lo || t->value >= hi) {
+        *count = *count + 1;
+    }
+
+    countOutsideRangeHelper(t->left, lo, hi, count);
+    countOutsideRangeHelper(t->right, lo, hi, count);
+}
+`,
+      }, "p-trees/counting-all-nodes-or-only-leaves"),
+    practice("Count vertices exactly distance k from a source", "Exam 1 · Q3",
+      "Write `int countNodesAtDistance(Graph g, int src, int k)`. Return how many vertices are exactly `k` edges away from `src` by shortest path. The graph is unweighted, `k` is nonnegative, and the source is at distance 0. Use the supplied `GraphNumVertices`, `GraphIsAdjacent`, and Queue operations. For edges 0 → 1, 0 → 2, 1 → 3 and 2 → 4, return 2 when `src = 0` and `k = 2`.",
+      {
+        text: "Use BFS to record the distance to every reachable vertex, then count entries equal to `k`. With an adjacency matrix this takes `O(V²)` time.",
+        code: `
+int countNodesAtDistance(Graph g, int src, int k) {
+    int *dist = malloc(sizeof(int) * GraphNumVertices(g));
+
+    for (int i = 0; i < GraphNumVertices(g); i++) {
+        dist[i] = -1;
+    }
+
+    Queue q = QueueNew();
+
+    dist[src] = 0;
+    QueueEnqueue(q, src);
+
+    while (QueueSize(q) > 0) {
+        int removed = QueueDequeue(q);
+
+        for (int destination = 0; destination < GraphNumVertices(g); destination++) {
+
+            if (GraphIsAdjacent(g, removed, destination) && dist[destination] == -1) {
+                dist[destination] = dist[removed] + 1;
+                QueueEnqueue(q, destination);
+            }
+        }
+    }
+
+    int count = 0;
+
+    for (int i = 0; i < GraphNumVertices(g); i++) {
+        if (dist[i] == k) {
+            count++;
+        }
+    }
+
+    free(dist);
+    QueueFree(q);
+
+    return count;
+}
+`,
+      }, "p-graphs/bfs-with-the-course-queue"),
+    practice("Recursively delete adjacent duplicates", "Exam 2 · Q1",
+      "Write `struct node *listDeleteDuplicates(struct node *list)`. Recursively remove and free consecutive duplicates, leaving the first node of each run. Keep the list order and return the head. For example, [4, 4, 3, 4] becomes [4, 3, 4].",
+      {
+        text: "After deleting the next node, recurse from the current node again so it can remove another duplicate in the same run. This takes `O(n)` time.",
+        code: `
+struct node *listDeleteDuplicates(struct node *list) {
+    if (list == NULL) {
+        return NULL;
+    }
+
+    if (list->next == NULL) {
+        return list;
+    }
+
+    // Delete the next node if it is a duplicate
+    if (list->value == list->next->value) {
+        struct node *temp = list->next;
+        list->next = list->next->next;
+        free(temp);
+
+        listDeleteDuplicates(list);
+    } else {
+        listDeleteDuplicates(list->next);
+    }
+
+    return list;
+}
+`,
+      }, "p-lists/walk-count-search-or-relink"),
+    practice("Check whether a queue is palindromic", "Exam 2 · Q2",
+      "Write `bool QueueIsPalindromic(Queue q)`. Return true if the values read from the front to the back are the same when read in reverse. You may use loops, arrays, and `malloc`, and your function may empty the queue. An empty queue is palindromic.",
+      {
+        text: "Dequeue the values into an array, build the reversed array, and compare the two. This takes `O(n)` time and `O(n)` extra space.",
+        code: `
+bool QueueIsPalindromic(Queue q) {
+    int n = QueueSize(q);
+    int *arr = malloc(sizeof(int) * n);
+    int index = 0;
+
+    // Copy queue into array
+    while (QueueSize(q) > 0) {
+        int removed = QueueDequeue(q);
+        arr[index] = removed;
+        index++;
+    }
+
+    // Make reversed array
+    int *reversed_arr = malloc(sizeof(int) * n);
+
+    for (int i = 0; i < index; i++) {
+        reversed_arr[i] = arr[index - i - 1];
+    }
+
+    // Compare both arrays
+    for (int i = 0; i < index; i++) {
+        if (arr[i] != reversed_arr[i]) {
+            free(arr);
+            free(reversed_arr);
+            return false;
+        }
+    }
+
+    free(arr);
+    free(reversed_arr);
+
+    return true;
+}
+`,
+      }, "t-adts/stack-and-queue"),
+    practice("Count nodes with exactly one child in a BST", "Exam 2 · Q3",
+      "Write `int countOneChild(struct node *t)`. Count nodes that have a left child only or a right child only. For example, insert [7, 4, 12, 3, 11] into an empty BST. The answer is 2 because 4 and 12 each have one child.",
+      {
+        text: "Count the current node if exactly one child is present, then recurse into both subtrees. This takes `O(n)` time.",
+        code: `
+void countOneChildHelper(struct node *t, int *count);
+
+int countOneChild(struct node *t) {
+    int count = 0;
+
+    countOneChildHelper(t, &count);
+
+    return count;
+}
+
+void countOneChildHelper(struct node *t, int *count) {
+    if (t == NULL) {
+        return;
+    }
+
+    // Only has a right child
+    if (t->left == NULL && t->right != NULL) {
+        *count = *count + 1;
+    }
+
+    // Only has a left child
+    if (t->left != NULL && t->right == NULL) {
+        *count = *count + 1;
+    }
+
+    countOneChildHelper(t->left, count);
+    countOneChildHelper(t->right, count);
+}
+`,
+      }, "p-trees/counting-all-nodes-or-only-leaves"),
   ],
 };

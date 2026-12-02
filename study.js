@@ -334,17 +334,18 @@ function renderPractice(group) {
     <div class="practice-list">
     ${PRACTICE[group].map((item, index) => {
       const id = group + "-" + index;
+      const answer = typeof item.answer === "string" ? { text: item.answer } : item.answer;
       return `<article class="practice-item">
         <p class="tag">${escapeHtml(item.topic)}</p>
         <h2>${escapeHtml(item.title)}</h2>
-        <p>${escapeHtml(item.prompt)}</p>
+        <p>${inlineCodeMarkup(item.prompt)}</p>
         ${item.drawing ? `<div class="practice-diagram">${visualGraph(item.drawing)}</div>` : ""}
-        ${item.hint ? detail("Show a hint", escapeHtml(item.hint)) : ""}
+        ${item.hint ? detail("Show a hint", item.hint) : ""}
         <details class="reveal"><summary>Write an answer</summary><div class="reveal-content">
           <label class="sr-only" for="answer-${id}">Your answer for ${escapeHtml(item.title)}</label>
           <textarea id="answer-${id}" data-answer="${id}" rows="3">${escapeHtml(read("answer:" + id, ""))}</textarea>
         </div></details>
-        ${detail("Show worked answer", escapeHtml(item.answer))}
+        ${detail("Show worked answer", answer.text, answer.code)}
         <a class="lesson-link" href="#${item.lessonId}">Review the lesson</a>
       </article>`;
     }).join("")}
@@ -355,8 +356,9 @@ function renderPractice(group) {
   }
 }
 
-function detail(title, content) {
-  return `<details class="reveal"><summary>${escapeHtml(title)}</summary><div class="reveal-content"><p>${content}</p></div></details>`;
+function detail(title, content, code) {
+  const block = code ? `<pre tabindex="0" aria-label="Worked C code"><code class="language-c">${escapeHtml(code.trim())}</code></pre>` : "";
+  return `<details class="reveal"><summary>${escapeHtml(title)}</summary><div class="reveal-content"><p>${inlineCodeMarkup(content)}</p>${block}</div></details>`;
 }
 
 function renderSources() {
