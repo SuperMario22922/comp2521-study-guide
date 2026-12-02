@@ -174,6 +174,7 @@ void bfsComponents(Graph g, int src, int *component_of, int comp_no) {
       </section>
       <section id="detect-a-cycle-using-bfs" class="snippet-entry">
         <h3>Detect a cycle in a simple undirected graph using BFS</h3>
+        <p>Important part is <code>else if (pred[removed] != destination)</code> since it tells us that a cycle was found.</p>
         <pre><code class="language-c">${escapeHtml(`bool bfsHelper(Graph g, int src, int *pred);
 
 bool hasCycle(Graph g) {
