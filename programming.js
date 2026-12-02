@@ -123,8 +123,6 @@ bstFind(t, 42, &amp;found1);</code></pre>
 
     countNodes(t->left, count);
     countNodes(t->right, count);
-
-    return;
 }`)}</code></pre>
       </section>`),
     section("Graphs", `
