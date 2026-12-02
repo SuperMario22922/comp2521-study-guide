@@ -343,6 +343,16 @@ caption { padding: .4rem 0; text-align: left; color: var(--muted); font-size: .8
   :where(.compact-navigation) .primary { justify-content: space-between; gap: .42rem; }
   :where(.compact-navigation) .primary a { font-size: .78rem; }
 }
+@media screen and (orientation: landscape) {
+  :where(.phone-header-hidden) .top:not(:has(:focus-visible)) {
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where(.stacked-layout) .top { transition: transform .18s ease; }
+  }
+}
 @media screen and (orientation: landscape) and (hover: none) and (pointer: coarse) {
   /* Keep the authored sizes when the phone rotates. */
   :root:where(.stacked-layout) {

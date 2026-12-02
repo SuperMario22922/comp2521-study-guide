@@ -27,6 +27,37 @@ for (const [className, maxWidth] of layoutBreakpoints) {
   query.addEventListener("change", update);
 }
 
+if (isPhone) {
+  const landscape = matchMedia("(orientation: landscape)");
+  const root = document.documentElement;
+  const scrollOffset = () => Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
+  let previousOffset = scrollOffset();
+  let distance = 0;
+
+  landscape.addEventListener("change", () => {
+    previousOffset = scrollOffset();
+    distance = 0;
+    root.classList.remove("phone-header-hidden");
+  });
+
+  window.addEventListener("scroll", () => {
+    if (!landscape.matches) return;
+
+    const offset = scrollOffset();
+    const delta = offset - previousOffset;
+    previousOffset = offset;
+
+    if (offset === 0) {
+      distance = 0;
+      root.classList.remove("phone-header-hidden");
+    } else if (delta !== 0) {
+      distance = Math.sign(delta) === Math.sign(distance) ? distance + delta : delta;
+      if (distance >= 16) root.classList.add("phone-header-hidden");
+      if (distance <= -96) root.classList.remove("phone-header-hidden");
+    }
+  }, { passive: true });
+}
+
 if (window.Prism) {
   Prism.languages.insertBefore("c", "punctuation", {
     "block-opening": { pattern: /\)[ \t]+\{/, alias: "punctuation" },
