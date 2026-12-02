@@ -245,7 +245,7 @@ bool bfsHelper(Graph g, int src, int *pred) {
         <h3>Dijkstra using a priority queue</h3>
         <p>Include <code>&lt;limits.h&gt;</code> for <code>INT_MAX</code>, the initial distance for unreached vertices. The matrix uses <code>0</code> for no edge, and all distance sums must stay below <code>INT_MAX</code>.</p>
         <p>For a max-priority queue, use <code>-dist[destination]</code> so the smallest distance is removed first. For a min-priority queue, use <code>dist[destination]</code>.</p>
-        <p>This version assumes <code>PqInsert(pq, vertex, priority)</code> and that <code>PqDelete(pq)</code> returns a vertex. Check the signatures in your supplied <code>Pq.h</code>.</p>
+        <p>This version assumes <code>PqInsert(pq, vertex, priority)</code> and that <code>PqDelete(pq)</code> returns a vertex (<code>int</code>). Check the signatures in your supplied <code>Pq.h</code>.</p>
         <pre><code class="language-c">${escapeHtml(`#include <stdlib.h>
 #include <stdbool.h>
 #include <limits.h> // Provides INT_MAX
