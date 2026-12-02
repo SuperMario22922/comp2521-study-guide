@@ -1,0 +1,38 @@
+{
+  "id": "35-queue-palindrome",
+  "title": "Check whether a queue is palindromic",
+  "group": "Exam 2 · Q2",
+  "prompt": "Write `bool QueueIsPalindromic(Queue q)`. Return true if the values read from the front to the back are the same when read in reverse. You may use loops, arrays, and `malloc`, and your function may empty the queue. An empty queue is palindromic.",
+  "cases": [
+    {
+      "label": "An odd-length palindrome",
+      "input": "Queue [1, 2, 1]",
+      "expected": "true"
+    },
+    {
+      "label": "An even-length palindrome",
+      "input": "Queue [4, -1, -1, 4]",
+      "expected": "true"
+    },
+    {
+      "label": "Matching ends but different middle",
+      "input": "Queue [4, 2, 3, 4]",
+      "expected": "false"
+    },
+    {
+      "label": "Different ends",
+      "input": "Queue [1, 2]",
+      "expected": "false"
+    },
+    {
+      "label": "Single item",
+      "input": "Queue [7]",
+      "expected": "true"
+    },
+    {
+      "label": "Empty queue",
+      "input": "Queue []",
+      "expected": "true"
+    }
+  ]
+}

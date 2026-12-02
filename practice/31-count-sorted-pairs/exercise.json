@@ -1,0 +1,33 @@
+{
+  "id": "31-count-sorted-pairs",
+  "title": "Count sorted pairs in a linked list",
+  "group": "Exam 1 · Q1",
+  "prompt": "Write `int countSortedPairs(struct node *list)`. Count adjacent pairs where the first value is less than or equal to the second. Return 0 for an empty or one-node list. Use no arrays or loops. For example, [4, 4, 3, 5] gives 2.",
+  "cases": [
+    {
+      "label": "Equal and increasing pairs",
+      "input": "List [4, 4, 3, 5]",
+      "expected": "2"
+    },
+    {
+      "label": "Every pair descends",
+      "input": "List [5, 3, 0, -2]",
+      "expected": "0"
+    },
+    {
+      "label": "All pairs qualify",
+      "input": "List [-3, -3, 0, 9]",
+      "expected": "3"
+    },
+    {
+      "label": "Single node",
+      "input": "List [9]",
+      "expected": "0"
+    },
+    {
+      "label": "Empty list",
+      "input": "List []",
+      "expected": "0"
+    }
+  ]
+}

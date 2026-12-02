@@ -1,0 +1,38 @@
+{
+  "id": "33-count-nodes-at-distance",
+  "title": "Count vertices exactly distance k from a source",
+  "group": "Exam 1 · Q3",
+  "prompt": "Write `int countNodesAtDistance(Graph g, int src, int k)`. Return how many vertices are exactly `k` edges away from `src` by shortest path. The graph is directed and unweighted, `k` is nonnegative, and the source is at distance 0. Use the supplied `GraphNumVertices`, `GraphIsAdjacent`, and Queue operations. For edges 0 → 1, 0 → 2, 1 → 3 and 2 → 4, return 2 when `src = 0` and `k = 2`.",
+  "cases": [
+    {
+      "label": "Two vertices at distance two",
+      "input": "Vertices 0 through 4; edges 0 → 1, 0 → 2, 1 → 3, 2 → 4; src 0, k 2",
+      "expected": "2"
+    },
+    {
+      "label": "Distance zero is the source",
+      "input": "Vertices 0 through 3; edge 0 → 1; src 2, k 0",
+      "expected": "1"
+    },
+    {
+      "label": "A shortcut changes the distance",
+      "input": "Vertices 0 through 4; edges 0 → 1, 1 → 2, 0 → 2, 2 → 3; src 0, k 2",
+      "expected": "1"
+    },
+    {
+      "label": "Only outgoing edges count",
+      "input": "Vertices 0 through 3; edges 1 → 0, 0 → 2, 2 → 0; src 0, k 1",
+      "expected": "1"
+    },
+    {
+      "label": "Two routes reach the same vertex",
+      "input": "Vertices 0 through 3; edges 0 → 1, 0 → 2, 1 → 3, 2 → 3; src 0, k 2",
+      "expected": "1"
+    },
+    {
+      "label": "No vertex at that distance",
+      "input": "Vertices 0 through 2; edge 0 → 1; src 0, k 3",
+      "expected": "0"
+    }
+  ]
+}

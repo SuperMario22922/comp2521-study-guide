@@ -1,5 +1,5 @@
-function practice(title, topic, prompt, answer, lessonId, drawing = null, hint = "") {
-  return { title, topic, prompt, answer, lessonId, drawing, hint };
+function practice(title, topic, prompt, answer, lessonId, drawing = null, hint = "", exerciseId = "") {
+  return { title, topic, prompt, answer, lessonId, drawing, hint, exerciseId };
 }
 
 const PRACTICE = {
@@ -66,7 +66,7 @@ void countSortedPairsHelper(struct node *list, int *count) {
     countSortedPairsHelper(list->next, count);
 }
 `,
-      }, "p-lists/walk-count-search-or-relink"),
+      }, "p-lists/walk-count-search-or-relink", null, "", "31-count-sorted-pairs"),
     practice("Count nodes outside a range in a BST", "Exam 1 · Q2",
       "Write `int countOutsideRange(struct node *t, int lo, int hi)`. Count nodes with `value <= lo` or `value >= hi`. Count a node once even if it satisfies both conditions. For example, for a BST containing [2, 4, 7, 10, 13] with `lo = 4` and `hi = 10`, return 4.",
       {
@@ -95,9 +95,9 @@ void countOutsideRangeHelper(struct node *t, int lo, int hi, int *count) {
     countOutsideRangeHelper(t->right, lo, hi, count);
 }
 `,
-      }, "p-trees/counting-all-nodes-or-only-leaves"),
+      }, "p-trees/counting-all-nodes-or-only-leaves", null, "", "32-count-outside-range"),
     practice("Count vertices exactly distance k from a source", "Exam 1 · Q3",
-      "Write `int countNodesAtDistance(Graph g, int src, int k)`. Return how many vertices are exactly `k` edges away from `src` by shortest path. The graph is unweighted, `k` is nonnegative, and the source is at distance 0. Use the supplied `GraphNumVertices`, `GraphIsAdjacent`, and Queue operations. For edges 0 → 1, 0 → 2, 1 → 3 and 2 → 4, return 2 when `src = 0` and `k = 2`.",
+      "Write `int countNodesAtDistance(Graph g, int src, int k)`. Return how many vertices are exactly `k` edges away from `src` by shortest path. The graph is directed and unweighted, `k` is nonnegative, and the source is at distance 0. Use the supplied `GraphNumVertices`, `GraphIsAdjacent`, and Queue operations. For edges 0 → 1, 0 → 2, 1 → 3 and 2 → 4, return 2 when `src = 0` and `k = 2`.",
       {
         text: "Use BFS to record the distance to every reachable vertex, then count entries equal to `k`. With an adjacency matrix this takes `O(V²)` time.",
         code: `
@@ -139,7 +139,7 @@ int countNodesAtDistance(Graph g, int src, int k) {
     return count;
 }
 `,
-      }, "p-graphs/bfs-with-the-course-queue"),
+      }, "p-graphs/bfs-with-the-course-queue", null, "", "33-count-nodes-at-distance"),
     practice("Recursively delete adjacent duplicates", "Exam 2 · Q1",
       "Write `struct node *listDeleteDuplicates(struct node *list)`. Recursively remove and free consecutive duplicates, leaving the first node of each run. Keep the list order and return the head. For example, [4, 4, 3, 4] becomes [4, 3, 4].",
       {
@@ -168,7 +168,7 @@ struct node *listDeleteDuplicates(struct node *list) {
     return list;
 }
 `,
-      }, "p-lists/walk-count-search-or-relink"),
+      }, "p-lists/walk-count-search-or-relink", null, "", "34-delete-adjacent-duplicates"),
     practice("Check whether a queue is palindromic", "Exam 2 · Q2",
       "Write `bool QueueIsPalindromic(Queue q)`. Return true if the values read from the front to the back are the same when read in reverse. You may use loops, arrays, and `malloc`, and your function may empty the queue. An empty queue is palindromic.",
       {
@@ -208,7 +208,7 @@ bool QueueIsPalindromic(Queue q) {
     return true;
 }
 `,
-      }, "t-adts/stack-and-queue"),
+      }, "t-adts/stack-and-queue", null, "", "35-queue-palindrome"),
     practice("Count nodes with exactly one child in a BST", "Exam 2 · Q3",
       "Write `int countOneChild(struct node *t)`. Count nodes that have a left child only or a right child only. For example, insert [7, 4, 12, 3, 11] into an empty BST. The answer is 2 because 4 and 12 each have one child.",
       {
@@ -243,6 +243,6 @@ void countOneChildHelper(struct node *t, int *count) {
     countOneChildHelper(t->right, count);
 }
 `,
-      }, "p-trees/counting-all-nodes-or-only-leaves"),
+      }, "p-trees/counting-all-nodes-or-only-leaves", null, "", "36-count-one-child"),
   ],
 };

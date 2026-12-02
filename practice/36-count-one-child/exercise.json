@@ -1,0 +1,33 @@
+{
+  "id": "36-count-one-child",
+  "title": "Count nodes with exactly one child in a BST",
+  "group": "Exam 2 · Q3",
+  "prompt": "Write `int countOneChild(struct node *t)`. Count nodes that have a left child only or a right child only. For example, insert [7, 4, 12, 3, 11] into an empty BST. The answer is 2 because 4 and 12 each have one child.",
+  "cases": [
+    {
+      "label": "One-child nodes on both sides",
+      "input": "BST insertion order [7, 4, 12, 3, 11]",
+      "expected": "2"
+    },
+    {
+      "label": "A right-only chain",
+      "input": "BST insertion order [1, 2, 3, 4]",
+      "expected": "3"
+    },
+    {
+      "label": "Every internal node has two children",
+      "input": "BST insertion order [5, 3, 8]",
+      "expected": "0"
+    },
+    {
+      "label": "A single node",
+      "input": "BST insertion order [9]",
+      "expected": "0"
+    },
+    {
+      "label": "Empty tree",
+      "input": "BST insertion order []",
+      "expected": "0"
+    }
+  ]
+}

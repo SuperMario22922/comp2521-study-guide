@@ -339,6 +339,11 @@ function renderPractice(group) {
         <p class="tag">${escapeHtml(item.topic)}</p>
         <h2>${escapeHtml(item.title)}</h2>
         <p>${inlineCodeMarkup(item.prompt)}</p>
+        ${item.exerciseId ? `<div class="drill-links">
+          <a href="practice/${item.exerciseId}/exercise.c" class="button">Starter C</a>
+          <a href="practice/${item.exerciseId}/exercise.h">Header</a>
+          <a href="practice/${item.exerciseId}/README.md">Exercise instructions</a>
+        </div>` : ""}
         ${item.drawing ? `<div class="practice-diagram">${visualGraph(item.drawing)}</div>` : ""}
         ${item.hint ? detail("Show a hint", item.hint) : ""}
         <details class="reveal"><summary>Write an answer</summary><div class="reveal-content">

@@ -1,0 +1,38 @@
+{
+  "id": "34-delete-adjacent-duplicates",
+  "title": "Recursively delete adjacent duplicates",
+  "group": "Exam 2 · Q1",
+  "prompt": "Write `struct node *listDeleteDuplicates(struct node *list)`. Recursively remove and free consecutive duplicates, leaving the first node of each run. Keep the list order and return the head. For example, [4, 4, 3, 4] becomes [4, 3, 4].",
+  "cases": [
+    {
+      "label": "Only adjacent duplicates are removed",
+      "input": "List [4, 4, 3, 4]",
+      "expected": "[4, 3, 4]"
+    },
+    {
+      "label": "Runs of different lengths",
+      "input": "List [1, 1, 1, 2, 3, 3]",
+      "expected": "[1, 2, 3]"
+    },
+    {
+      "label": "Every node has the same value",
+      "input": "List [-4, -4, -4, -4]",
+      "expected": "[-4]"
+    },
+    {
+      "label": "Non-adjacent repeats remain",
+      "input": "List [1, 2, 1, 2]",
+      "expected": "[1, 2, 1, 2]"
+    },
+    {
+      "label": "Single node",
+      "input": "List [3]",
+      "expected": "[3]"
+    },
+    {
+      "label": "Empty list",
+      "input": "List []",
+      "expected": "[]"
+    }
+  ]
+}
