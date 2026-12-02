@@ -8,25 +8,6 @@ const THEORY = [
       <h3>Perform mod in python</h3>
       <p>You can use <code>python</code> in the exam to find remainders for example:</p>
       <p><code>5 % 2</code></p>`),
-    section("How to check Euler and Hamiltonian", `
-      <h3>Euler</h3>
-      <p>Use every edge exactly once. A circuit also ends where it started.</p>
-      <p>For an undirected graph, first check that all vertices with edges are connected to each other. Then count the vertices with odd degree.</p>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr><th scope="col">Odd-degree vertices</th><th scope="col">Euler path</th><th scope="col">Euler path (NOT a circuit)</th><th scope="col">Euler circuit</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">0</th><td><span aria-hidden="true">✅</span> Yes</td><td><span aria-hidden="true">❌</span> No</td><td><span aria-hidden="true">✅</span> Yes</td></tr>
-            <tr><th scope="row">2</th><td><span aria-hidden="true">✅</span> Yes</td><td><span aria-hidden="true">✅</span> Yes</td><td><span aria-hidden="true">❌</span> No</td></tr>
-            <tr><th scope="row">Anything else</th><td><span aria-hidden="true">❌</span> No</td><td><span aria-hidden="true">❌</span> No</td><td><span aria-hidden="true">❌</span> No</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h3>Hamiltonian</h3>
-      <p><strong>Hamiltonian Path:</strong> Check if you can visit every vertex in the graph using each vertex exactly once</p>
-      <p><strong>Hamiltonian Circuit:</strong> Check if you can visit every vertex in the graph using each vertex exactly once <strong>AND</strong> return to the starting vertex</p>`),
     section("AVL balance factor and rotations", `
       <h3>Balance Factor</h3>
       <p><math display="block"><mi>BF</mi><mo>=</mo><mi>h</mi><mo>(</mo><mtext>left</mtext><mo>)</mo><mo>−</mo><mi>h</mi><mo>(</mo><mtext>right</mtext><mo>)</mo></math></p>
@@ -57,6 +38,25 @@ const THEORY = [
           </tbody>
         </table>
       </div>`),
+    section("How to check Euler and Hamiltonian", `
+      <h3>Euler</h3>
+      <p>Use every edge exactly once. A circuit also ends where it started.</p>
+      <p>For an undirected graph, first check that all vertices with edges are connected to each other. Then count the vertices with odd degree.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">Odd-degree vertices</th><th scope="col">Euler path</th><th scope="col">Euler path (NOT a circuit)</th><th scope="col">Euler circuit</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">0</th><td><span aria-hidden="true">✅</span> Yes</td><td><span aria-hidden="true">❌</span> No</td><td><span aria-hidden="true">✅</span> Yes</td></tr>
+            <tr><th scope="row">2</th><td><span aria-hidden="true">✅</span> Yes</td><td><span aria-hidden="true">✅</span> Yes</td><td><span aria-hidden="true">❌</span> No</td></tr>
+            <tr><th scope="row">Anything else</th><td><span aria-hidden="true">❌</span> No</td><td><span aria-hidden="true">❌</span> No</td><td><span aria-hidden="true">❌</span> No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Hamiltonian</h3>
+      <p><strong>Hamiltonian Path:</strong> Check if you can visit every vertex in the graph using each vertex exactly once</p>
+      <p><strong>Hamiltonian Circuit:</strong> Check if you can visit every vertex in the graph using each vertex exactly once <strong>AND</strong> return to the starting vertex</p>`),
     section("Sums for counting loop iterations", `
       <div class="table-scroll">
         <table class="formula-table">
