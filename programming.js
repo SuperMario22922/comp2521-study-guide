@@ -157,12 +157,12 @@ void bfsComponents(Graph g, int src, int *component_of, int comp_no) {
     QueueEnqueue(q, src);
 
     while (QueueIsEmpty(q) == false) {
-        int v = QueueDequeue(q);
+        int removed = QueueDequeue(q);
 
-        for (int w = 0; w < g->nV; w++) {
-            if (g->edges[v][w] && component_of[w] == -1) {
-                component_of[w] = comp_no;
-                QueueEnqueue(q, w);
+        for (int destination = 0; destination < g->nV; destination++) {
+            if (g->edges[removed][destination] && component_of[destination] == -1) {
+                component_of[destination] = comp_no;
+                QueueEnqueue(q, destination);
             }
         }
     }
